@@ -1,6 +1,6 @@
 ---
 name: personal:reporte-proyecto
-version: 1.5.0
+version: 1.6.0
 description: |
   Genera la actualización de estado semanal de un proyecto Jira (clave y
   nombre indicados por el usuario) para el cliente, a partir de las issues creadas o
@@ -141,6 +141,14 @@ Cómo conseguirlas:
   `searchConfluenceUsingCql` (por ejemplo `space = "<espacio del proyecto>"
   AND title ~ "actualización de estado"` o similar) y traé la página más
   reciente con `getConfluencePage`.
+- **Textos ya escritos por el usuario sobre la semana**: correos, mensajes al
+  equipo, descripciones de historias de Jira y borradores que haya preparado
+  sobre un incidente o un problema (en modo local suelen estar en carpetas
+  temporales del repositorio del cliente). Son la mejor fuente para explicar
+  una situación: el reporte condensa ese relato, no lo reinventa.
+- **Cambios de código de la semana**: para un avance de implementación, revisar
+  los commits para decir concretamente qué se incluyó y qué falta, en lugar de
+  frases vagas como "se publicó el avance".
 - Si esas búsquedas no devuelven nada útil, o la información encontrada no
   alcanza para escribir el reporte con confianza, pedile al usuario que
   pegue las tareas/comentarios y el reporte anterior antes de continuar. No
@@ -214,9 +222,10 @@ Cada sección sigue la misma estructura obligatoria:
 1. Una frase introductoria (1 a 3 oraciones) que resume el contenido de la
    sección, usando la fórmula de apertura correspondiente (ver abajo).
 2. La frase conectora fija: **"Los puntos clave incluyen:"**
-3. Una lista de 2 a 5 bullets, cada uno terminado en punto. Excepción:
+3. Una lista de 2 a 5 bullets, cada uno terminado en punto. Excepciones:
    Problemas Encontrados puede tener un solo bullet cuando lo único vigente es
-   un bloqueo que persiste.
+   un bloqueo que persiste, y Avances Realizados puede llegar a 6 cuando hace
+   falta para no mezclar frentes distintos en un mismo bullet.
 
 El título del documento es `# AAAA-MM-DD Actualización semanal de estado del
 proyecto` (por ejemplo `# 2026-11-13 ...`), con la fecha de envío, igual que el
@@ -240,6 +249,24 @@ el título; no copiarlo.
   métricas o decisiones tomadas. Pueden extenderse 2 a 4 líneas por item.
 - Preferir pocos bullets con lo relevante: cuando el usuario edita el reporte
   final suele sacar los bullets secundarios o especulativos, no agregarlos.
+- Largo máximo por bullet: 4 a 5 líneas del documento final (unas 80
+  palabras). Un bullet de 10 líneas no se lee; si no entra, sacar el detalle
+  secundario (nombres de normas, servicios de almacenamiento, el mecanismo
+  exacto de la falla), no partirlo en oraciones encadenadas.
+- Un incidente o problema se cuenta en este orden: qué se encontró y dónde
+  ("se detectó que en la carpeta X se encuentran archivos que no pertenecen a
+  Y"), qué provoca ("Estos archivos provocan que..."), el impacto real y lo que
+  no se ve afectado, el riesgo concreto y qué se solicitó o propuso. No abrir
+  con el sistema haciendo una acción ("el servicio repite la descarga de...")
+  ni encadenar causas con "ya que" y comas.
+- Un avance de implementación dice qué incluyen los cambios en términos
+  funcionales, en qué estado quedaron (por ejemplo, subidos para revisión del
+  equipo) y qué falta y por qué. Ejemplo: "Se subieron los primeros cambios
+  para su revisión por el equipo. Incluyen la estructura que se pudo trasladar
+  desde la librería original: la configuración, el registro en los proyectos y
+  la ejecución de comandos. La lógica de comunicación con la cola se
+  implementará la próxima semana, ya que en la nueva plataforma se resuelve de
+  forma distinta."
 
 ### Problemas Encontrados
 
@@ -300,7 +327,19 @@ Los puntos clave incluyen:
 - Tono informativo y profesional, lenguaje conciso — nada rimbombante.
 - Nunca usar la frase "avances significativos"; usar solo "avances".
 - Nunca incluir links, nombres de personas ni IDs de tareas específicas —
-  el reporte es texto puro.
+  el reporte es texto puro. Si el usuario agrega a mano el nombre de quien
+  ayudó a destrabar algo, se respeta y no se marca.
+- No afirmar lo que no está confirmado: si no se sabe el origen de algo, decir
+  solo lo que se sabe ("archivos que no pertenecen al servicio", no "archivos
+  de otro proceso"), aunque un borrador lo suponga.
+- Medir el impacto con la palabra exacta: si algo demora, decir "demora" o
+  "puede demorarse hasta 30 minutos", no "frena" ni "queda esperando".
+- Una idea por oración y un frente por bullet. Un componente con entidad propia
+  (por ejemplo, una librería nueva frente a los servicios que la usarán) va
+  siempre en su propio bullet, también en Próximos Pasos, aunque comparta
+  tecnología con otro frente.
+- Si el usuario dicta una frase, se conserva su estructura pero se mejora la
+  redacción con los datos precisos de las fuentes; no se pega tal cual.
 - No repetir contenido entre secciones: el Resumen es la vista de alto
   nivel, Avances Realizados es la versión detallada de esos mismos hechos.
 - Sin saltos de línea manuales a mitad de oración: cada párrafo o bullet es
@@ -395,6 +434,14 @@ Antes de mostrar el resultado final, revisá:
   término interno sin aclarar la primera vez?
 - ¿Entró alguna tarea que solo cambió de estado y no estaba en el reporte
   anterior, o algo que es un estado esperado reportado como problema?
+- ¿Algún bullet supera 5 líneas o junta temas que no tienen que ver entre sí?
+- ¿Algún incidente no sigue el orden encontrado, provoca, impacto, riesgo,
+  pedido? ¿Algún impacto suena más grave que lo real?
+- ¿Hay una palabra repetida en la misma oración ("la librería .NET ... en
+  .NET") o una afirmación sin fuente?
+- ¿El archivo conserva el formato Markdown (título `#`, secciones `##`, bullets
+  `-`)? Si el usuario pegó una versión en texto plano, se le restituye el
+  formato sin tocar su redacción.
 - Si el usuario editó el archivo a mano, revisar de nuevo sus cambios contra
   estas reglas (nombres de personas, saltos de línea faltantes, tildes) y
   avisarle en vez de revertirlos.
