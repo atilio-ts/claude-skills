@@ -1,6 +1,6 @@
 ---
-name: personal:custom-init
-version: 3.0.0
+name: custom-init
+version: 3.1.0
 description: |
   Bootstraps a new project with the full productivity setup: verifies filestash
   and code-review-graph are configured as global MCPs and online, registers markdown
@@ -9,7 +9,9 @@ description: |
   hands off to /claude-docs to generate .vscode/CLAUDE.md and .vscode/docs/, hides every
   tooling path from git through .git/info/exclude (never .gitignore), and links .claude/
   and .omp/ to .vscode/ so Claude Code and omp share one config. Re-running it on a repo
-  set up by an older version repairs the legacy setup.
+  set up by an older version repairs the legacy setup. Also links this repo's skills and
+  agents (plus extra skill sources) into ~/.claude and drops the per-project templates
+  the agents read (.vscode/docs/correos.md, migration guide).
 trigger: /custom-init
 allowed-tools:
   - Read
@@ -36,6 +38,7 @@ generation itself is not this skill's job — see Step 6.
 /custom-init --modules name         # only build graph for specific modules
 /custom-init --skip-graph           # skip graph build (configure MCP only)
 /custom-init --skip-docs            # skip the /claude-docs hand-off
+/custom-init --migration            # also prepare the legacy migration guide
 ```
 
 ## What this skill does
@@ -57,7 +60,9 @@ generation itself is not this skill's job — see Step 6.
 8. **Link `.claude/` and `.omp/`** — `.claude/CLAUDE.md`, `.claude/agents` and
    `.claude/skills` point into `.vscode/`; `.omp/agents` too, since omp reads everything
    else from `.claude/`.
-9. **Check nothing leaks** — `git status` must show no tooling path.
+9. **Link skills and agents, drop project templates** — runs `install.sh` (and extra
+   sources) and copies `.vscode/docs/correos.md` and, with `--migration`, the migration guide.
+10. **Check nothing leaks** — `git status` must show no tooling path.
 
 ---
 
@@ -122,6 +127,24 @@ Determine build commands based on what is present:
 
 Read `reference/mcp-verification.md` and apply it in full (checks 2a–2b: filestash and
 code-review-graph).
+
+---
+
+## Step 2b — Link skills and agents
+
+Idempotent; it only adds missing links and never overwrites anything.
+
+```bash
+skills_repo="$(dirname "$(readlink ~/.claude/skills/custom-init)")"
+"$skills_repo/install.sh"
+# extra sources: "dir:name,name;dir:name" (settings.json env), e.g. a team skills repo
+IFS=';' read -ra sources <<< "${SKILL_SOURCES:-}"
+for s in "${sources[@]}"; do [ -n "$s" ] && "$skills_repo/install.sh" --src "${s%%:*}" --only "${s#*:}"; done
+```
+
+Report `link` lines as newly installed and any `skip` line as a conflict for the user to
+resolve (an existing link to another place, or a real file). New agents load after a Claude
+Code restart.
 
 ---
 
@@ -206,6 +229,21 @@ detected language/framework) so it doesn't re-detect what you already know. It w
 
 If `--skip-docs` was passed, skip this step entirely and note in the final summary that
 documentation was not generated.
+
+---
+
+## Step 6b — Project templates for the agents
+
+Copy only what is missing, from `$skills_repo` (Step 2b), and never overwrite:
+
+- `templates/correos.md` → `.vscode/docs/correos.md`, always. Fill what Step 1 already knows
+  (system name for the subject); leave the rest as `<...>` placeholders, which `email-writer`
+  treats as unknown.
+- With `--migration`: `legacy-migration/templates/migration-guide.md` →
+  `.vscode/docs/migration-guide.md`, and tell the user to fill `## Fuentes` before running
+  `/modernize-feature`.
+
+List the copied files in the summary as "to complete".
 
 ---
 
