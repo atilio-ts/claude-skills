@@ -19,6 +19,31 @@ Personal collection of skills for [Claude Code](https://claude.ai/code).
 | [`/comment-story`](./comment-story/SKILL.md) | Drafts follow-up comments for Jira tasks (environment deploys, test results, progress, code review, blockers, closures) as short plain-language paragraphs without code identifiers, in Spanish; can sweep all active tasks for unrecorded progress and publishes only on explicit approval. |
 | [`/timesheet`](./timesheet/SKILL.md) | Proposes Clockify-format timesheet entries for a day, week, or range from the period's Claude Code and omp conversations, git changes across repos, commented tracker stories, and the entries already in Clockify (read-only API). Entries are timed, capped at 3h, with project and tag, and completed to each weekday's target using the user's rules from memory, in Spanish or English. |
 | [`/user-story`](./user-story/SKILL.md) | Drafts stories, bugs, analysis tasks, or meeting notes from loose requirements, for Jira by default (Asana only when named), matching the format of the project's recent stories. |
+| [`/email`](./email/SKILL.md) | Writes work emails in Spanish with one uniform form across projects: incidents, status and requests, deploy or approval requests, replies. Fixed format and tone rules, a structure per type and a review checklist; project specifics come from `.vscode/docs/correos.md`. |
+| [`/incident-report`](./incident-report/SKILL.md) | Structure for a production incident analysis: symptom, timeline, cause with cited evidence, quantified impact, measures and missing data. Used by the `incident-analyst` agent. |
+| [`/setup-backlog`](./setup-backlog/SKILL.md) | Parks a setup idea or annoyance in a backlog file in one line instead of fixing it mid-task, and lists or triages the backlog in a dedicated session. |
+
+### Legacy migration kit
+
+[`legacy-migration/`](./legacy-migration/README.md) is a staged, gated flow to port features from a legacy backend (AS400/COBOL over MQ, .NET, others) to a modern service: skills `/modernize-feature`, `/legacy-analyze`, `/migrate-feature`, `/migrate-primitive`, `/migration-review` and eight agents. Everything project-specific lives in each repo's `.vscode/docs/migration-guide.md` ([template](./legacy-migration/templates/migration-guide.md)).
+
+## Agents
+
+Subagents in [`agents/`](./agents/). Each has one job, a fixed model and hard limits, so the main session can delegate and run them in parallel.
+
+| Agent | Model | Does | Never |
+|-------|-------|------|-------|
+| [`reviewer`](./agents/reviewer.md) | sonnet | Reviews the staged diff with `/review`, plus `/sec-audit` when it touches security-sensitive code; ranked findings and a verdict | Edits or commits |
+| [`tester`](./agents/tester.md) | sonnet | Builds and runs the tests the project's own docs or test agents describe; reports failures with likely cause | Changes product code |
+| [`implementer`](./agents/implementer.md) | sonnet | Implements an approved, scoped change test-first (`/tdd`) following the repo's architecture | Commits or widens scope |
+| [`incident-analyst`](./agents/incident-analyst.md) | sonnet | Investigates logs and code, writes an `/incident-report` analysis | Touches code, config or environments |
+| [`email-writer`](./agents/email-writer.md) | sonnet | Writes and polishes emails with `/email`, one file per email | Sends anything |
+| [`scribe`](./agents/scribe.md) | sonnet | Drafts stories, tracker comments and team messages | Publishes or posts |
+| [`system-expert`](./agents/system-expert.md) | sonnet | Answers about another system (legacy, sibling, consumer) from `.vscode/docs/systems/<name>.md` ([template](./templates/system-doc.md)) and its code | Edits anything |
+| [`docs-keeper`](./agents/docs-keeper.md) | sonnet | Audits `.vscode/CLAUDE.md` and `.vscode/docs/` against the code with `/claude-docs` | Edits outside `.vscode/` |
+| [`timekeeper`](./agents/timekeeper.md) | haiku | Prepares the timesheet proposal with `/timesheet` | Writes to Clockify |
+
+`reviewer` and `implementer` preload `/review`, `/sec-audit` and `/tdd`, which live in a separate repo; install them with `install.sh --src` (below).
 
 ---
 
@@ -96,23 +121,17 @@ The `allowed-tools` field controls which tools the skill can use. The most commo
 
 ## Installation
 
-### Install a single skill
+`install.sh` symlinks every skill folder into `~/.claude/skills/` and every agent into `~/.claude/agents/`, so edits in the repo apply without reinstalling. It never overwrites a real file and only repoints an existing symlink with `--force`.
 
 ```bash
-cp -r commit ~/.claude/skills/
+./install.sh                         # everything in this repo
+./install.sh --only reviewer,tester  # a subset, by skill or agent name
+./install.sh --dry-run               # show what would change
+./install.sh --dest ./other-repo/.claude                     # into a project instead of the user config
+./install.sh --src ../other-skills-repo --only review,tdd   # link selected skills from another repo
 ```
 
-### Install all skills from this repo
-
-```bash
-for dir in */; do
-  cp -r "$dir" ~/.claude/skills/
-done
-```
-
-> Run from the root of the repository.
-
-Once copied, the skill is available immediately. No need to restart Claude Code.
+Skills are available immediately; new agents appear after restarting Claude Code or in `/agents`.
 
 ### Verify the installation
 
