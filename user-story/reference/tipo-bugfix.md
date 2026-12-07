@@ -33,8 +33,9 @@ resto de las inferencias (ver Paso 5 del `SKILL.md`).
 
 1. **Título** — una línea que describa el síntoma, no la causa (ej. "Bugfix:
    tarjeta actualizada por el actualizador se borra antes de llegar al procesador de pagos").
-2. **Contexto** — cómo se detectó y quién lo reportó (cliente, monitoreo,
-   otro desarrollador, code review propio).
+2. **Contexto** — qué se vio y quién lo reportó (cliente, monitoreo, otro
+   desarrollador, code review propio), en una o dos oraciones. Cómo se llegó
+   al hallazgo ocupa como mucho una cláusula.
 3. **Descripción del problema** — comportamiento actual vs. esperado, y la
    causa raíz. Cada afirmación técnica relevante se acompaña de una frase que
    traduzca el impacto (ver `tono-y-estilo.md`) — quien lee no tiene por qué
@@ -51,9 +52,11 @@ resto de las inferencias (ver Paso 5 del `SKILL.md`).
   las declaradas", no "el lote 117 tenía 12.001 presentaciones".
 - Un bug simple puede usar etiquetas en línea (Comportamiento actual,
   Comportamiento esperado, Causa raíz). Un diagnóstico o incidente se cuenta en
-  párrafos narrados en primera persona del plural, sin etiquetas como
-  "Investigación:", "Causa:", "Idea:" o "Enfoque:". Para la solución, usar
-  "El objetivo de esta tarea es …" y "Para lograrlo, proponemos …".
+  párrafos cortos en primera persona del plural, sin etiquetas como
+  "Investigación:", "Causa:", "Idea:" o "Enfoque:": qué pasa, por qué
+  (causa antes del efecto) y qué afecta, sin el paso a paso de la
+  investigación. Para la solución, usar "El objetivo de esta tarea es …" y
+  "Para lograrlo, proponemos …".
 - Contar la historia a nivel de equipo: "en base a la información compartida
   por el equipo de infraestructura", nunca qué persona hizo qué.
 - Evitá el tono de reporte de incidente formal ("se ha detectado una

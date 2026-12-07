@@ -1,6 +1,6 @@
 ---
 name: personal:user-story
-version: 2.1.0
+version: 2.2.0
 description: |
   Redacta historias de usuario, bugs, análisis o minutas de reunión para Jira
   y Asana a partir de información proporcionada por el usuario. Determina el
@@ -34,7 +34,14 @@ Acepta cualquier formato: estructurado o notas sueltas.
 Si la plataforma es Jira y hay acceso al MCP de Atlassian, leé las 2 o 3
 historias más recientes del mismo proyecto antes de redactar: de ahí salen el
 formato del título (prefijos, separadores), las secciones que se usan y el
-largo habitual. Imitá eso antes que los ejemplos de este skill.
+largo habitual. Imitá eso antes que los ejemplos de este skill. Las reglas de
+redacción de `reference/tono-y-estilo.md` van por encima de esas historias: no
+copies de ellas relatos de cómo se investigó, oraciones que solo tranquilizan
+ni orígenes o causas que el equipo no confirmó.
+
+Si el usuario ya escribió la situación en otro lado (un correo, un mensaje al
+equipo, un borrador), partí de esos hechos y frases, subí el registro y
+condensalo; no lo reescribas desde cero ni lo pegues tal cual.
 
 Si falta alguna sección obligatoria, infiere lo que puedas a partir de lo que
 sí te dieron y señalá al final qué completaste por inferencia para que el

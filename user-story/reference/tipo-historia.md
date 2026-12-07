@@ -14,15 +14,25 @@ averiguarlo como parte del trabajo (historia).
 ## Campos
 
 1. **Título** — una línea que resuma la funcionalidad o tarea.
-2. **Contexto** — de dónde viene el pedido: qué proyecto, qué equipo lo
-   solicitó, qué documento o evento lo desencadenó. 1 a 3 párrafos cortos.
+2. **Contexto** — de dónde viene el pedido y, si hay un problema, cuál es:
+   qué se recibió o se detectó, "El problema es que …" y qué afecta. 1 a 3
+   párrafos cortos.
 3. **Descripción de la tarea** — un párrafo que abre con "El objetivo de esta
    tarea es …", seguido de "Para lograrlo hay que:" y 4 a 7 viñetas con los
-   pasos principales.
+   pasos principales. Si el camino es una propuesta que otros todavía deben
+   validar, "Para lograrlo, proponemos:".
+   - Si el trabajo se entrega en etapas o piezas desplegables por separado,
+     una viñeta por etapa con qué logra cada una.
+   - Si depende de otros equipos o del cliente, "En paralelo, solicitamos a
+     <EQUIPO>:" con una viñeta por pedido concreto.
+   - Lo que se posterga va en una oración con el motivo, no como viñeta.
 4. **Definición de hecho** — 4 a 7 criterios verificables de cuándo se
    considera terminada. Cierres habituales: cambios en una rama listos para
    revisión, colección de pruebas actualizada, contrato o documentación
    actualizados.
+5. **Datos de referencia** (opcional) — rutas, nombres de archivos, carpetas,
+   buckets o IDs que hacen falta para ejecutar la tarea. Siempre al final, en
+   lista, nunca mezclados en el contexto.
 
 ## Estilo
 

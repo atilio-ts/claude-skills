@@ -30,10 +30,27 @@ Ver `tipo-bugfix.md` para el ejemplo completo antes/después de un caso real.
   "tenemos el requerimiento de"). Evitar frases como "cabe destacar que",
   "en el marco de", "a los efectos de", y etiquetas que suenan robóticas
   ("Investigación:", "Causa:", "La idea es", "El enfoque es"): usar "El
-  objetivo de esta tarea es …" y párrafos con algo de relato.
+  objetivo de esta tarea es …" y "Para lograrlo, proponemos …".
+- **Asertivo y al grano.** El problema se plantea en pocas oraciones: qué
+  pasa, por qué y qué afecta, con la causa antes del efecto ("El problema es
+  que …"). Después se va directo a la tarea. Cómo se encontró el problema
+  ocupa como mucho una cláusula; nada de relato de la investigación ni de
+  contexto que quien lee no necesita para actuar.
+- **Impacto exacto y cuantificado.** Decir lo que realmente pasa ("las
+  transferencias demoran hasta 30 minutos", no "se frenan" si no se frenan) y
+  cuantificar los límites en lugar de dejarlos abiertos ("mientras dure").
+  El riesgo real va después de explicar la causa, nunca en la primera línea.
+- **Sin suposiciones.** No afirmar orígenes, dueños ni causas sin confirmar:
+  "parecen ser de otro proceso, aunque no sabemos cómo llegaron", o
+  directamente "archivos que no pertenecen a <SISTEMA>".
+- **Sin oraciones que solo tranquilizan.** "No hay impacto en los cobros"
+  cabe en una cláusula; no se agregan párrafos que explican por qué algo no
+  es grave. Tampoco se cuenta lo que se descartó.
 - **Personas**: no nombrar compañeros ni personas en historias y bugs; hablar
   de equipos ("el equipo de infraestructura", "el equipo responsable"). La
-  excepción son las minutas de reunión (`tipo-reunion.md`).
+  excepción son las minutas de reunión (`tipo-reunion.md`). Nunca señalar a
+  alguien por un error o una acción manual: "puede que otro servicio o
+  alguien lo haya hecho manualmente".
 - **Contexto**: describir de dónde viene la tarea en términos concretos —
   qué se recibió, quién lo solicitó, qué documento o evento lo desencadenó.
   Evitar aperturas impersonales tipo "El documento X introduce Y"; preferir
@@ -76,3 +93,7 @@ de un diseño que en su momento fue válido.
 - ¿Se lee como una tarea a hacer y no como un registro de lo hecho?
 - ¿Quedó algún nombre de persona, dato de una corrida puntual (ids, conteos)
   o etiqueta robótica ("Investigación:", "la idea", "enfoque")?
+- ¿El contexto va directo al problema, sin relato de cómo se encontró ni
+  oraciones que solo tranquilizan?
+- ¿El impacto es exacto, los límites están cuantificados y no se afirma
+  ningún origen o causa sin confirmar?

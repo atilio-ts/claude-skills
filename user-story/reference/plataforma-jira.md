@@ -16,6 +16,8 @@ formato es **markdown completo**.
   proyecto y un separador ("<PREFIJO> - <Iniciativa>: <tarea>"), repetilo; los
   bugs suelen empezar con "Bugfix: <síntoma>". Las tareas de soporte llevan un
   título simple ("Soporte para creación de …").
+- **El título no se repite** como encabezado `#` dentro de la descripción:
+  la descripción empieza directamente en `## Contexto`.
 - **Nunca incluye el campo Link a Jira** — la historia ya vive en Jira, no
   hace falta linkearse a sí misma.
 - **Historias relacionadas**: si la tarea continúa o depende de otra, nombrala
@@ -76,4 +78,6 @@ Descripción:
 - Criterio 2
 ```
 
-Una sección `## Repositorio` solo se agrega si el usuario pasa los links.
+Una sección `## Repositorio` solo se agrega si el usuario pasa los links. Una
+sección `## Datos de referencia` (rutas, archivos, IDs) va siempre al final,
+después de la Definición de hecho.
