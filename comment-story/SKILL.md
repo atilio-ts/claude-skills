@@ -1,12 +1,14 @@
 ---
 name: personal:comment-story
-version: 1.1.0
+version: 1.2.0
 description: |
   Redacta comentarios de seguimiento para historias, bugs y tareas de Jira a
   partir de lo que el usuario cuenta que hizo: pases de ambiente, resultados
-  de pruebas, avances, code review, bloqueos, decisiones y cierres. Entrega
-  párrafos breves en lenguaje llano, sin viñetas ni detalle técnico de código,
-  listos para pegar en la tarea.
+  de pruebas, avances, code review, bloqueos, decisiones y cierres. También
+  revisa todas las tareas activas del usuario, las cruza con commits y
+  conversaciones y propone un comentario solo donde el avance no está
+  registrado. Entrega párrafos breves en lenguaje llano, sin detalle técnico
+  de código, y los publica en Jira solo con aprobación explícita.
 trigger: /comment-story
 allowed-tools:
   - Read
@@ -16,6 +18,7 @@ allowed-tools:
   - mcp__claude_ai_Atlassian_Rovo__getAccessibleAtlassianResources
   - mcp__claude_ai_Atlassian_Rovo__getJiraIssue
   - mcp__claude_ai_Atlassian_Rovo__searchJiraIssuesUsingJql
+  - mcp__claude_ai_Atlassian_Rovo__addCommentToJiraIssue
 ---
 
 # Redactor de comentarios de Jira
@@ -29,8 +32,8 @@ Este archivo es un orquestador: te dice qué recopilar y qué archivo de
 `reference/` leer. El detalle de tono, formato y ejemplos vive en esos
 archivos, no acá.
 
-Este skill no publica nada en Jira: entrega el texto listo para que el
-usuario lo copie en la tarea.
+Primero se entrega el borrador. Solo se publica en Jira cuando el usuario lo
+aprueba explícitamente ("publicalo", "subilo"); ver Paso 4.
 
 ---
 
@@ -69,6 +72,23 @@ Si el comentario afirma un estado (por ejemplo que algo inicia o funciona),
 revisá antes los últimos commits del repo para no contradecir un cambio
 posterior.
 
+### Modo revisión de tareas activas
+
+Cuando el usuario pide revisar todas sus tareas en curso o en revisión para
+ver si el avance está registrado:
+
+1. Listá sus tareas activas (`assignee = currentUser() AND statusCategory =
+   "In Progress"`) con `summary`, `status` y `comment`.
+2. Para cada una, tomá la fecha del último comentario y buscá lo que pasó
+   después: commits en el repo de la tarea, conversaciones del período y
+   novedades que el usuario cuente en el pedido.
+3. Si no sabés qué repo corresponde a una tarea, preguntalo antes de redactar.
+4. Proponé comentario solo donde hay avance sin registrar. Las tareas que ya
+   están al día se nombran en una línea, sin texto.
+5. Una novedad que el usuario cuenta para un grupo de tareas (por ejemplo,
+   que otro equipo confirmó un pedido que las bloquea) va en cada tarea
+   afectada, con el mismo texto.
+
 **No inventes.** Escribí solo lo que el usuario contó o lo que está en las
 fuentes. Nunca agregues por tu cuenta resultados, conclusiones ("está en
 condiciones de pasar a producción"), salvedades ni próximos pasos. Si falta
@@ -88,6 +108,9 @@ Leé `reference/tipos-de-comentario.md` y elegí el tipo que corresponde:
 - Code review o MR compartida.
 - Reunión o coordinación con el cliente.
 - Bloqueo, decisión o cambio de prioridad.
+- Seguimiento de una tarea bloqueada.
+- Plan del día.
+- Análisis o evaluación con referencias.
 - Cierre o espera de producción.
 
 Si el comentario mezcla dos tipos (por ejemplo, pruebas terminadas y espera de
@@ -100,10 +123,10 @@ producción), combiná las estructuras en un solo texto corto.
 Leé siempre `reference/tono-y-estilo.md` antes de escribir. Ahí están las
 reglas de redacción, el nivel de lenguaje y el checklist.
 
-Regla central: **párrafos, no viñetas**. Un comentario es de una a tres
-oraciones para un pase o un cierre, y de uno a tres párrafos cortos para un
-avance o un resultado de pruebas. Entre 40 y 130 palabras en total; ante la
-duda, más corto.
+Regla central: **párrafos, no viñetas, y un párrafo por frente**. Un
+comentario es de una a tres oraciones para un pase, un bloqueo o un cierre, y
+de uno a tres párrafos cortos para un avance o un resultado de pruebas. Cada
+párrafo cubre un solo tema, de 40 a 80 palabras; ante la duda, más corto.
 
 Si varias tareas reciben casi el mismo comentario, escribilo una vez y aclará
 en qué tareas va, en lugar de repetir el texto.
@@ -116,21 +139,44 @@ Pasá el checklist de `reference/tono-y-estilo.md`. Entregá sin explicar tu
 proceso, con este formato:
 
 ```
-No publiqué nada en Jira: copiá cada texto en su tarea.
-
 <PROYECTO>-123 — <título de la tarea> (<estado>)
 NUEVO
 <texto del comentario>
 
 <PROYECTO>-124 — <título de la tarea> (<estado>)
+<PROYECTO>-125 — <título de la tarea> (<estado>)
+NUEVO (mismo texto en ambas)
+<texto del comentario>
+
+<PROYECTO>-126 — <título de la tarea> (<estado>)
 REEMPLAZA el comentario del <fecha> <hora>
 <texto del comentario>
+
+Al día, sin comentario: <PROYECTO>-127, <PROYECTO>-128.
 ```
 
-- Un bloque por tarea, con su clave, título y estado.
+- Un bloque por tarea, con su clave, título y estado. Si varias reciben el
+  mismo texto, se agrupan en un bloque.
 - NUEVO si se agrega; REEMPLAZA con la fecha y hora del comentario a editar
   si corrige uno ya publicado.
-- Si inferiste algo, va al final como lista corta, nunca dentro del texto.
+- Si inferiste algo o tenés dudas, van al final como lista corta, nunca
+  dentro del texto.
+
+**Publicar.** Solo con aprobación explícita del usuario, usando
+`addCommentToJiraIssue` con el texto en markdown, sin cambiar una palabra del
+borrador aprobado. Los REEMPLAZA no se publican: el usuario edita el
+comentario a mano en Jira. Después de publicar, listá las tareas
+actualizadas con su texto completo, listo para copiar a otro sistema de
+seguimiento:
+
+```
+Publicados:
+
+<PROYECTO>-123 — <título de la tarea>
+<texto del comentario>
+
+Pendientes de editar a mano: <PROYECTO>-126.
+```
 
 Si el usuario pide ajustes puntuales, aplicalos sobre el texto ya entregado en
 lugar de reescribirlo completo. Si rechaza el borrador y dicta su propia

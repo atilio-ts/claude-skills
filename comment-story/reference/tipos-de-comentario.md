@@ -1,7 +1,8 @@
 # Tipos de comentario
 
 Elegí el tipo según lo que el usuario contó. Todos siguen las reglas de
-`tono-y-estilo.md`: párrafos, voz impersonal, sin identificadores de código.
+`tono-y-estilo.md`: párrafos, un frente por párrafo, la voz de la tarea y
+sin identificadores de código.
 
 ## Pase de ambiente o inicio de pruebas
 
@@ -66,8 +67,14 @@ va en una línea aparte, al final, solo si el usuario la pasó.
 
 ## Reunión o coordinación con el cliente
 
-Qué se trató, qué se acordó y qué sigue. Sin nombres de personas ni de
-empresas: "con el cliente", "con el equipo de infraestructura".
+Qué se logró o se acordó y qué sigue; la reunión en sí no es la noticia. Se
+nombra a la persona con la que se trabajó solo si el usuario la menciona.
+
+> El día de hoy, en una reunión con el equipo de infraestructura, se ejecutó
+> con éxito el pipeline y se levantó el servicio con la configuración
+> descargada desde su repositorio. Se probó la consulta de destinatarios y el
+> servicio respondió correctamente, informando que no pudo llegar a la cola de
+> mensajes, lo que parece ser un tema de ruteo.
 
 > El día de hoy se mantuvo una reunión con el cliente para aclarar el alcance
 > del cambio en la pantalla de lotes. Se acordó priorizar la corrección de los
@@ -76,20 +83,61 @@ empresas: "con el cliente", "con el equipo de infraestructura".
 
 ## Bloqueo, decisión o cambio de prioridad
 
-Qué pasó, qué se decidió y qué queda en espera. Sin nombres de personas ni
-equipos concretos: "con el equipo de infraestructura", "con las personas
-responsables".
+Qué pasó, qué se decidió y qué queda en espera.
 
 > Se coordinó con infraestructura la actualización del entorno de despliegue
 > para estos proyectos. Debido al esfuerzo que implica y a la prioridad que
 > hoy tiene otra modernización, se decidió pausar esta tarea y retomarla más
 > adelante. Quedamos atentos a novedades para continuar.
 
+Si la decisión acota o posterga parte del alcance, se dice qué se posterga y
+por qué en una oración, sin enumerar lo descartado.
+
+## Seguimiento de una tarea bloqueada
+
+Una o dos oraciones: la novedad sobre lo que bloquea y la condición para
+destrabar. Si la misma novedad afecta a varias tareas, va el mismo texto en
+cada una.
+
+> Durante la semana el equipo de infraestructura confirmó que el ruteo hacia
+> la cola de mensajes ya se encuentra en proceso, y avisará cuando esté listo.
+> La tarea sigue bloqueada hasta contar con ese cambio.
+
+## Plan del día
+
+Una oración con lo que se va a hacer hoy, cuando el usuario quiere dejarlo
+registrado antes de hacerlo.
+
+> El día de hoy se analizará en detalle la validación del token del usuario
+> en el servicio y se enviará un correo explicativo al respecto.
+
+## Análisis o evaluación con referencias
+
+Qué se evaluó, qué opción quedó como recomendada y por qué, en uno o dos
+párrafos. Las referencias que lo sostienen (licencias, documentación,
+versiones) van al final como lista corta con su link.
+
+> El día de ayer se evaluaron las opciones para conectar la nueva librería
+> con la cola de mensajes. La opción más fuerte por el momento es el cliente
+> oficial del proveedor, el mismo que ya usa la versión anterior, porque las
+> demás requieren cambios en el servidor.
+>
+> Licencias de cada librería:
+>
+> - Versión anterior: <link>
+> - Versión nueva: <link>
+
 ## Cierre o espera de producción
 
 Qué quedó terminado y qué falta para producción. Si el pase a producción es
 incierto, indicar que se cierra la tarea y que se abrirá otra para su
-seguimiento.
+seguimiento. Cuando el pase ya se hizo, se dice qué cambia desde ahora y se
+cierra con "por lo que se da la tarea por terminada".
+
+> El día de hoy se realizó el pase a producción de la versión 2.3.0, que
+> incluye esta corrección. A partir de ahora el servicio ya no vuelve a enviar
+> un archivo viejo cuando en el destino existe uno con el mismo nombre, por lo
+> que se da la tarea por terminada.
 
 > El día de hoy se hizo la code review de las últimas correcciones, que ya
 > fueron aprobadas, y luego se aprobó el pase a QA. Como es incierto cuándo se
@@ -118,3 +166,7 @@ Si una misma novedad abarca dos tipos, un solo texto corto con el orden más
 natural: primero lo que pasó (pruebas o pase) y al final el estado o la espera.
 Ejemplo: resultado de pruebas más espera de producción termina con "Quedo
 atento al pase a producción".
+
+Si son novedades independientes de la misma tarea (un avance y un pedido a
+otro equipo), cada una va en su propio párrafo. Si se registraron en
+momentos distintos, conviene un comentario por novedad.
