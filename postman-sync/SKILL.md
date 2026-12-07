@@ -1,5 +1,5 @@
 ---
-name: personal:postman-sync
+name: postman-sync
 version: 1.0.0
 description: |
   Keeps Postman collections and environments in sync with the code of the repos they

@@ -1,5 +1,5 @@
 ---
-name: personal:commit-message
+name: commit-message
 version: 1.2.0
 description: |
   Generate a conventional commit message for staged or unstaged changes.

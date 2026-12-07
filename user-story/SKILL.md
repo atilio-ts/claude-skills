@@ -1,5 +1,5 @@
 ---
-name: personal:user-story
+name: user-story
 version: 2.2.0
 description: |
   Redacta historias de usuario, bugs, análisis o minutas de reunión para Jira

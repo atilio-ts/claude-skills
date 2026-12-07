@@ -1,5 +1,5 @@
 ---
-name: personal:comment-story
+name: comment-story
 version: 1.2.0
 description: |
   Redacta comentarios de seguimiento para historias, bugs y tareas de Jira a

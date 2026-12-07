@@ -1,5 +1,5 @@
 ---
-name: personal:reporte-proyecto
+name: reporte-proyecto
 version: 1.6.0
 description: |
   Genera la actualización de estado semanal de un proyecto Jira (clave y

@@ -1,5 +1,5 @@
 ---
-name: personal:update-versions
+name: update-versions
 version: 1.0.0
 description: |
   Updates the open project to the latest stable version of everything it pins: runtimes

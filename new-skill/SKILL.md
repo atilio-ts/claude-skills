@@ -1,6 +1,6 @@
 ---
-name: personal:new-skill
-version: 1.1.0
+name: new-skill
+version: 1.2.0
 description: |
   Creates a new Claude Code skill in this repo, or updates an existing one, following
   the conventions actually used across the current skill set (frontmatter shape, body
@@ -64,8 +64,8 @@ name.
 ## Step 2 — Name, trigger, and folder
 
 - Folder name and `name:` frontmatter value: short, action-oriented, kebab-case (e.g.
-  `custom-init`, `readme-generator`, `commit-message`). The `name:` field is always
-  prefixed `personal:` (e.g. `personal:new-skill`).
+  `custom-init`, `readme-generator`, `commit-message`). The `name:` field equals the
+  folder name, with no prefix.
 - **Always declare `trigger: /command-name` explicitly**, even when it's identical to the
   folder name. Only make it differ from the folder name when there's a real reason to
   (e.g. `readme-generator` folder, `/readme` trigger — shorter and more natural to type).
@@ -81,7 +81,7 @@ name.
 
 ```yaml
 ---
-name: personal:skill-name
+name: skill-name
 version: 1.0.0
 description: |
   What this skill does, and when Claude should consider using it. This is the text

@@ -1,5 +1,5 @@
 ---
-name: personal:claude-docs
+name: claude-docs
 version: 2.1.0
 description: |
   Creates or updates a project's Claude Code documentation (.vscode/CLAUDE.md as a thin

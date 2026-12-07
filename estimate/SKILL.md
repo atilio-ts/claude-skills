@@ -1,5 +1,5 @@
 ---
-name: personal:estimate
+name: estimate
 version: 1.2.1
 trigger: /estimate
 description: |

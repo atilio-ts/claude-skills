@@ -1,5 +1,5 @@
 ---
-name: personal:readme-generator
+name: readme-generator
 version: 1.0.0
 description: Generate or update a professional README for the current project by analyzing its code, structure, and dependencies. Supports multiple languages and adapts to the project type.
 trigger: /readme

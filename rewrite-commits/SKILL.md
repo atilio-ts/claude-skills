@@ -1,5 +1,5 @@
 ---
-name: personal:rewrite-commits
+name: rewrite-commits
 version: 1.0.0
 description: |
   Rewrites the author/committer date and/or message of one or more existing

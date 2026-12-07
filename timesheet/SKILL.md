@@ -1,5 +1,5 @@
 ---
-name: personal:timesheet
+name: timesheet
 version: 4.0.0
 description: |
   Proposes timesheet entries in the Clockify format for a day, a week, or a custom range.
