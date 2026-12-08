@@ -2,7 +2,7 @@
 name: parity-reviewer
 description: Reviews a migrated feature against the legacy with /migration-review. Compares endpoints, primitives byte by byte, domain rules, errors, architecture, tests and docs. Only reports findings in a file; never fixes. Use in stage 4 of /modernize-feature, with a clean context.
 tools: Read, Grep, Glob, Bash, Write
-model: opus
+model: sonnet
 skills:
   - migration-review
 ---

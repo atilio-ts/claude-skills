@@ -2,7 +2,7 @@
 name: feature-implementer
 description: Implements migrated features. With /migrate-feature it drafts the plan (--plan), implements the approved plan across the layers with tests and docs (--apply) and applies the chosen review findings (--fix). Use in stages 2a, 2c and 4b of /modernize-feature. Never commits and never departs from the approved plan.
 tools: Read, Write, Edit, Grep, Glob, Bash
-model: opus
+model: sonnet
 skills:
   - migrate-feature
   - tdd
