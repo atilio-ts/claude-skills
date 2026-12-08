@@ -1,6 +1,6 @@
 ---
 name: custom-init
-version: 3.1.0
+version: 3.1.1
 description: |
   Bootstraps a new project with the full productivity setup: verifies filestash
   and code-review-graph are configured as global MCPs and online, registers markdown
@@ -139,7 +139,11 @@ skills_repo="$(dirname "$(readlink ~/.claude/skills/custom-init)")"
 "$skills_repo/install.sh"
 # extra sources: "dir:name,name;dir:name" (settings.json env), e.g. a team skills repo
 IFS=';' read -ra sources <<< "${SKILL_SOURCES:-}"
-for s in "${sources[@]}"; do [ -n "$s" ] && "$skills_repo/install.sh" --src "${s%%:*}" --only "${s#*:}"; done
+for s in "${sources[@]}"; do
+  [ -z "$s" ] && continue
+  src="${s%%:*}"; src="${src/#\~/$HOME}"
+  "$skills_repo/install.sh" --src "$src" --only "${s#*:}"
+done
 ```
 
 Report `link` lines as newly installed and any `skip` line as a conflict for the user to
