@@ -1,6 +1,6 @@
 ---
 name: comment-story
-version: 1.2.0
+version: 1.3.0
 description: |
   Redacta comentarios de seguimiento para historias, bugs y tareas de Jira a
   partir de lo que el usuario cuenta que hizo: pases de ambiente, resultados
@@ -15,10 +15,11 @@ allowed-tools:
   - Glob
   - Grep
   - Bash
-  - mcp__claude_ai_Atlassian_Rovo__getAccessibleAtlassianResources
-  - mcp__claude_ai_Atlassian_Rovo__getJiraIssue
-  - mcp__claude_ai_Atlassian_Rovo__searchJiraIssuesUsingJql
-  - mcp__claude_ai_Atlassian_Rovo__addCommentToJiraIssue
+  - mcp__atlassian__getAccessibleAtlassianResources
+  - mcp__atlassian__getJiraIssue
+  - mcp__atlassian__listJiraIssueComments
+  - mcp__atlassian__searchJiraIssuesUsingJql
+  - mcp__atlassian__addOrEditJiraIssueComment
 ---
 
 # Redactor de comentarios de Jira
@@ -61,8 +62,9 @@ Si el MCP de Jira está disponible, usalo siempre (el `cloudId` se obtiene con
    AND statusCategory != Done`, solo `summary` y `status`) y proponé a cuál
    va cada comentario. Si ninguna corresponde, decilo y sugerí crear una
    antes de redactar.
-2. **Leer la tarea** con `getJiraIssue` (`fields: ["summary","status",
-   "description","comment"]`) para mantener el hilo y no repetir lo ya dicho.
+2. **Leer la tarea** con `getJiraIssue` (`view: "evidence"`) y sus
+   comentarios con `listJiraIssueComments` (`orderBy: "-created"`) para
+   mantener el hilo y no repetir lo ya dicho.
 3. **Calibrar con los comentarios del usuario.** Tomá sus 2 o 3 últimos
    comentarios en esa tarea o en tareas vecinas y copiá su largo, su
    vocabulario y su nivel de detalle. Esa es la referencia, por encima de los
@@ -163,8 +165,8 @@ Al día, sin comentario: <PROYECTO>-127, <PROYECTO>-128.
   dentro del texto.
 
 **Publicar.** Solo con aprobación explícita del usuario, usando
-`addCommentToJiraIssue` con el texto en markdown, sin cambiar una palabra del
-borrador aprobado. Los REEMPLAZA no se publican: el usuario edita el
+`addOrEditJiraIssueComment` (sin `commentId`, `commentBody` en markdown),
+sin cambiar una palabra del borrador aprobado. Los REEMPLAZA no se publican: el usuario edita el
 comentario a mano en Jira. Después de publicar, listá las tareas
 actualizadas con su texto completo, listo para copiar a otro sistema de
 seguimiento:

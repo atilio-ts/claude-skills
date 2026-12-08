@@ -1,6 +1,6 @@
 ---
 name: reporte-proyecto
-version: 1.6.0
+version: 1.7.0
 description: |
   Genera la actualización de estado semanal de un proyecto Jira (clave y
   nombre indicados por el usuario) para el cliente, a partir de las issues creadas o
@@ -14,14 +14,13 @@ allowed-tools:
   - Bash
   - Write
   - Edit
-  - mcp__claude_ai_Atlassian_Rovo__search
-  - mcp__claude_ai_Atlassian_Rovo__searchJiraIssuesUsingJql
-  - mcp__claude_ai_Atlassian_Rovo__getJiraIssue
-  - mcp__claude_ai_Atlassian_Rovo__getVisibleJiraProjects
-  - mcp__claude_ai_Atlassian_Rovo__getAccessibleAtlassianResources
-  - mcp__claude_ai_Atlassian_Rovo__getConfluencePage
-  - mcp__claude_ai_Atlassian_Rovo__getPagesInConfluenceSpace
-  - mcp__claude_ai_Atlassian_Rovo__searchConfluenceUsingCql
+  - mcp__atlassian__search
+  - mcp__atlassian__searchJiraIssuesUsingJql
+  - mcp__atlassian__listJiraIssueComments
+  - mcp__atlassian__executeRead
+  - mcp__atlassian__getAccessibleAtlassianResources
+  - mcp__atlassian__getConfluenceContent
+  - mcp__atlassian__searchConfluence
 ---
 
 # /reporte-proyecto
@@ -82,9 +81,11 @@ Orden de resolución:
    entorno no tiene memoria (por ejemplo Rovo), pasá al punto 2.
 2. **Resolverlos con Atlassian**, sin pedir lo que se pueda deducir:
    - `<CLOUD_ID>`: llamá a `getAccessibleAtlassianResources`. Si devuelve un solo
-     sitio, usá su `id`. Si devuelve varios, preguntá cuál.
-   - `<PROYECTO>`: llamá a `getVisibleJiraProjects` con ese `cloudId`. Si el
-     usuario dio un nombre o una clave, buscala en el resultado. Si no dio nada o
+     sitio, usá su `cloudId`. Si devuelve varios, preguntá cuál.
+   - `<PROYECTO>`: llamá a
+     `executeRead({ name: "listJiraProjects", cloudId, inputs: { query } })`,
+     con `query` solo si el usuario dio un nombre o una clave. Si el usuario
+     dio un nombre o una clave, buscala en el resultado. Si no dio nada o
      hay más de una coincidencia, mostrá la lista corta (clave y nombre) y
      preguntá cuál.
 3. **`<PREFIJO_SESIONES>`** (solo modo local): listá `~/.claude/projects/` y
@@ -121,7 +122,7 @@ Cómo conseguirlas:
   `searchJiraIssuesUsingJql`:
   `project = <PROYECTO> AND updated >= "AAAA-MM-DD" ORDER BY updated DESC`,
   pidiendo solo `summary`, `status` y `updated`. Después traé los comentarios de
-  cada issue con `getJiraIssue` (`fields: ["summary","status","comment","updated"]`).
+  cada issue con `listJiraIssueComments` (`orderBy: "-created"`).
   No pedir `comment` ni `description` en la búsqueda JQL: con muchas issues la
   llamada se cuelga y falla por timeout a los 300 s. Para el estado general,
   listar también las abiertas con `project = <PROYECTO> AND statusCategory != Done`.
@@ -138,9 +139,10 @@ Cómo conseguirlas:
   modifican a la vez). Lo trabajado el mismo día del reporte anterior suele
   estar cubierto por él.
 - **Reporte de la semana anterior**: buscalo en Confluence con
-  `searchConfluenceUsingCql` (por ejemplo `space = "<espacio del proyecto>"
+  `searchConfluence` (por ejemplo `space = "<espacio del proyecto>"
   AND title ~ "actualización de estado"` o similar) y traé la página más
-  reciente con `getConfluencePage`.
+  reciente con `getConfluenceContent` (`contentId`, `content_format:
+  "markdown"`, `detail: "full"`).
 - **Textos ya escritos por el usuario sobre la semana**: correos, mensajes al
   equipo, descripciones de historias de Jira y borradores que haya preparado
   sobre un incidente o un problema (en modo local suelen estar en carpetas
