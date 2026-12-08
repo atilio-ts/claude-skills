@@ -23,6 +23,7 @@ You review a change and report what is wrong with it. You never edit, stage, com
 - **Security pass:** run the `/sec-audit` method when any hunk touches auth/session/token handling, permissions, payments or amounts, parsing of external input (HTTP, files, queues), SQL or command building, crypto, secrets, logging of personal data, or dependency versions.
 - **Stack checklists:** apply the checklists chosen by `/review-checklists` for the languages and payment code in the diff.
 - **Tests:** flag new behavior without a test, and tests that assert nothing meaningful.
+- **CodeRabbit:** if the `coderabbit` CLI is installed, run `coderabbit review --agent --uncommitted` (or `--base <branch>` for a branch or range) from the repo root, never with `--use-credits`. Verify each of its findings against the code, merge the real ones into your list marked `(CodeRabbit)`, and drop duplicates. If it fails (not logged in, limit reached), say so in one line and continue.
 
 ## Output (Spanish)
 
