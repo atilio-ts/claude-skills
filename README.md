@@ -22,6 +22,9 @@ Personal collection of skills for [Claude Code](https://claude.ai/code).
 | [`/email`](./email/SKILL.md) | Writes work emails in Spanish with one uniform form across projects: incidents, status and requests, deploy or approval requests, replies. Fixed format and tone rules, a structure per type and a review checklist; project specifics come from `.vscode/docs/correos.md`. |
 | [`/incident-report`](./incident-report/SKILL.md) | Structure for a production incident analysis: symptom, timeline, cause with cited evidence, quantified impact, measures and missing data. Used by the `incident-analyst` agent. |
 | [`/setup-backlog`](./setup-backlog/SKILL.md) | Parks a setup idea or annoyance in a backlog file in one line instead of fixing it mid-task, and lists or triages the backlog in a dedicated session. |
+| [`/review-checklists`](./review-checklists/SKILL.md) | Router for stack-specific review checklists (Java/Spring/Quarkus, .NET, React, TypeScript/JavaScript) plus cross-cutting ones for payment pipelines and silent failures. Reads only the references that match the diff; used by the `reviewer` agent. |
+| [`/change-impact`](./change-impact/SKILL.md) | Read-only impact analysis for risky changes to contracts, data, migrations or integrations: lists affected callers, consumers, data and rollback before the change, then compares with the real diff marking items `verificado`/`unverified`. Report in Spanish under `.vscode/temporary/impacto/`. |
+| [`/adr`](./adr/SKILL.md) | Records architectural decisions as numbered ADRs in `.vscode/docs/adr/` (Spanish: contexto, decisión, alternativas, consecuencias), one per decision, with an index README. |
 
 ### Legacy migration kit
 
@@ -42,8 +45,9 @@ Subagents in [`agents/`](./agents/). Each has one job, a fixed model and hard li
 | [`system-expert`](./agents/system-expert.md) | sonnet | Answers about another system (legacy, sibling, consumer) from `.vscode/docs/systems/<name>.md` ([template](./templates/system-doc.md)) and its code | Edits anything |
 | [`docs-keeper`](./agents/docs-keeper.md) | sonnet | Audits `.vscode/CLAUDE.md` and `.vscode/docs/` against the code with `/claude-docs` | Edits outside `.vscode/` |
 | [`timekeeper`](./agents/timekeeper.md) | haiku | Prepares the timesheet proposal with `/timesheet` | Writes to Clockify |
+| [`build-fixer`](./agents/build-fixer.md) | sonnet | Fixes build, compile, type and dependency errors (Gradle/Maven, tsc, Vite, webpack, Next, monorepos) with the smallest change, one error class at a time | Changes business logic, disables checks or tests |
 
-`reviewer` and `implementer` preload `/review`, `/sec-audit` and `/tdd`, which live in a separate repo; install them with `install.sh --src` (below).
+`reviewer` preloads `/review-checklists` from this repo plus `/review` and `/sec-audit`, and `implementer` preloads `/tdd`; those three live in a separate repo, installed with `install.sh --src` (below). `build-fixer` and `implementer` are the only agents that edit code.
 
 ---
 
@@ -229,3 +233,9 @@ rm -rf ~/.claude/skills/skill-name
 ```
 
 The skill stops being available immediately.
+
+---
+
+## Credits
+
+Some checklists, the build-fixer agent and the change-impact and adr skills are adapted from [everything-claude-code](https://github.com/affaan-m/ECC), Copyright (c) 2026 Affaan Mustafa, MIT License.
