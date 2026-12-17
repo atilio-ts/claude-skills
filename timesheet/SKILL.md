@@ -1,6 +1,6 @@
 ---
 name: timesheet
-version: 4.0.0
+version: 4.1.0
 description: |
   Proposes timesheet entries in the Clockify format for a day, a week, or a custom range.
   Asks the user what to base the proposal on: the Claude Code and omp conversations of the period,
@@ -132,7 +132,9 @@ Only query the period the user asked for. Use the entries to:
 
 ## Step 3 — Build the entries
 
-Identify logical work units per day, merging what the sources say about the same work (a session and its commits are one entry, not two).
+Identify logical work units per day, merging what the sources say about the same work (a session and its commits are one entry, not two). A merge, a branch handoff or a deploy request that took minutes is not an entry of its own: fold its time into the technical work it ships.
+
+When the user says a day was off (a holiday, a day off) but work happened that day, move that work to the day the user names, keeping its order.
 
 **Duration:**
 - Each entry is **≤ 3 hours**. Split larger efforts into several entries with different subjects (analysis, implementation, testing, corrections, writing).
@@ -215,6 +217,11 @@ When an entry covers both investigating and writing the result (an email reply, 
 - Copy prompts literally or mention conversations, sessions, or tools
 - Mention AI, assistants, skills or agents in client project entries (memory may allow it for internal projects)
 - Put ticket ids or people's names in the description (the ticket goes in the tag)
+- Translate product, service or module names, or replace the name the team uses with one read from code (a config key, a client class): name the system as the team calls it
+- Name a helper library or client repo as if it were its own product: name the service it belongs to
+- Use words that read as a mistake for planned work (`desvío`, `arreglo`): write `cambios`
+- Call the people who answered `cliente` unless memory says so: write `equipo`
+- Add time hints such as `próximo` or `futuro`: the entry describes the work done
 
 **DO:**
 - Start with a capital letter and keep it to one line (about 18 words or fewer)

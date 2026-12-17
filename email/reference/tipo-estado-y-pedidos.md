@@ -33,3 +33,18 @@ Mañana les enviamos un correo aparte con el detalle de la implementación.
 Quedo a disposición ante cualquier consulta. Saludos,
 <Nombre>
 ```
+
+## Variante: a los jefes del cliente cuando un plazo se corre
+
+Cuando el estado va a los responsables del cliente y el plazo comprometido ya no se cumple tal como se propuso:
+
+- Responder en el hilo donde se fijaron los plazos, no en un hilo nuevo.
+- Definir en una cláusula cada modo o etapa la primera vez que aparece ("en modo log: el servicio valida cada solicitud y registra las que rechazaría, sin bloquear el acceso"). Nombrar el componente que hace cada cosa: el login lo hace el portal, el servicio valida el token de cada solicitud.
+- Lo que falló, en una frase técnica pero simple ("no tiene habilitada la salida de red hacia X"), sin nombres internos de infraestructura (gateways, subredes, IDs). Seguido de por qué esa pieza importa para el objetivo.
+- La solución elegida y el pedido ya hecho con su fecha. Repetir el pedido en la viñeta del responsable está bien: se lee por separado.
+- Fechas: nunca "no vamos a poder cumplir". Decir que las fechas suponían un escenario sin contratiempos, nombrar el contratiempo y dar el plazo del cliente como alcanzable si los pendientes se resuelven antes de un día concreto.
+- El riesgo mientras tanto: explicar por qué el sistema hoy no se protege solo y qué pasaría si la capa anterior fuera vulnerada. No sugerir que otra capa ya cubre el riesgo si el hallazgo dice lo contrario.
+- Pedido al jefe: "evaluar la solicitud de una excepción" (al congelamiento, al proceso), con sub-ítems que digan qué cambio, quién lo ejecuta y en qué ambientes. No asumir que conoce los nombres internos: en vez de listar cambios sin explicar, referirse a "los cambios mencionados en este correo".
+- Pedidos de datos de prueba: decir qué falta y por qué ("los que tenemos hasta el momento son de tipo X") y para qué sirve cada uno.
+- Cierre de próximos pasos en futuro y registro formal ("solicitaremos", "posteriormente activaremos", "prevemos pasar"), nunca de tú a tú ("pasamos", "terminamos"). Mencionar el trabajo en paralelo que ya está en desarrollo, en una frase.
+- Usar el nombre de ambiente del cliente (por ejemplo "homologación" y no "QA"), según el `correos.md` del proyecto.

@@ -29,3 +29,5 @@ $RECYCLE.BIN/
 .env.local
 
 .file-stash
+# Python
+__pycache__/

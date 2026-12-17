@@ -1,6 +1,6 @@
 ---
 name: comment-story
-version: 1.3.0
+version: 1.3.1
 description: |
   Redacta comentarios de seguimiento para historias, bugs y tareas de Jira a
   partir de lo que el usuario cuenta que hizo: pases de ambiente, resultados

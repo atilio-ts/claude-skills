@@ -1,6 +1,6 @@
 ---
 name: reporte-proyecto
-version: 1.7.0
+version: 1.8.0
 description: |
   Genera la actualización de estado semanal de un proyecto Jira (clave y
   nombre indicados por el usuario) para el cliente, a partir de las issues creadas o
@@ -173,6 +173,10 @@ reporta al cliente.
   caído ni como bloqueo.
 - Los cambios menores de pantalla (íconos, filtros, textos) no se reportan por
   separado: o se omiten o se mencionan dentro del frente al que pertenecen.
+- Los correos de reconocimiento o agradecimiento del cliente nunca entran, ni
+  como hito. No preguntar por ellos.
+- Un frente sin avances en la semana no aparece en Avances Realizados, pero si
+  el reporte anterior lo comprometía en Próximos Pasos, sigue ahí.
 
 ---
 
@@ -208,9 +212,33 @@ pendiente de revisión y de pruebas en los ambientes". Si la implementación est
 terminada pero no se probó, decir "la implementación quedó terminada y resta su
 validación y pruebas en el entorno local".
 
-**Dudas al usuario.** Si hay varias dudas antes de redactar (estado de una
-tarea, si algo es un bloqueo, si un tema entra), preguntarlas juntas en una
-lista numerada, para que el usuario conteste por número.
+**Decir qué funciona y qué no.** Nunca escribir que algo "funcionó
+correctamente" si solo se probó una parte: decir qué se verificó y qué todavía
+no se pudo probar y por qué ("se verificó que el servicio valida correctamente
+el JWT, pero el control de permisos todavía no se pudo probar por las
+configuraciones pendientes"). Tampoco escribir que una dependencia faltante "no
+impide el funcionamiento" de un modo de prueba si sin ella la funcionalidad no
+hace lo que debe. Si el usuario dice que algo ya se probó, eso vale aunque no
+haya registro en Jira.
+
+**Etapas y fases.** Si un frente tiene etapas o fases, decir la primera vez qué
+cubre cada una ("la primera etapa cubre a los usuarios individuales; la
+segunda, a los usuarios de grupo"). No usar "etapa" o "fase" para dos frentes
+distintos del mismo reporte: nombrar el cambio por lo que hace ("la mejora de
+las respuestas de error") en lugar de "la primera etapa del refuerzo".
+
+**Bloqueos que cambian de forma.** Si un bloqueo de la semana anterior avanzó
+pero apareció otro impedimento (por ejemplo, la infraestructura se creó pero el
+pipeline no encuentra los servicios), contar el estado nuevo; no repetir la
+frase anterior. Los borradores de correo del usuario sobre ese tema son la
+fuente.
+
+**Preguntas al usuario.** Si hay varias preguntas antes de redactar (estado de
+una tarea, si algo es un bloqueo, si un tema entra), hacerlas juntas en una
+lista numerada, para que el usuario conteste por número. Llamarlas
+"preguntas", no "dudas", y que cada una explique en una oración simple qué
+falta saber y qué cambia en el reporte según la respuesta. No preguntar lo que
+las reglas ya resuelven.
 
 ---
 
@@ -226,8 +254,9 @@ Cada sección sigue la misma estructura obligatoria:
 2. La frase conectora fija: **"Los puntos clave incluyen:"**
 3. Una lista de 2 a 5 bullets, cada uno terminado en punto. Excepciones:
    Problemas Encontrados puede tener un solo bullet cuando lo único vigente es
-   un bloqueo que persiste, y Avances Realizados puede llegar a 6 cuando hace
-   falta para no mezclar frentes distintos en un mismo bullet.
+   un bloqueo que persiste, y Avances Realizados y Próximos Pasos pueden
+   llegar a 7 cuando hace falta para no mezclar en un bullet cosas que se
+   siguen por separado.
 
 El título del documento es `# AAAA-MM-DD Actualización semanal de estado del
 proyecto` (por ejemplo `# 2026-11-13 ...`), con la fecha de envío, igual que el
@@ -303,7 +332,10 @@ el título; no copiarlo.
   definición concreta."
 - Lo que ya pasó QA y espera ventana sigue apareciendo cada semana como
   "Coordinar el pase a producción de [cambios] validados por el equipo de QA"
-  hasta que se haga el pase.
+  hasta que se haga el pase. Si no hay fecha, agregar "cuando sea oportuno".
+- Un bullet por acción que se sigue por separado: no juntar un pase a
+  producción con el seguimiento de un pedido de infraestructura aunque sean del
+  mismo frente.
 
 ### Ejemplo de una sección completa
 
@@ -372,12 +404,19 @@ código. Patrón observado en todos los reportes anteriores:
   sea necesario, "template", "arquitectura clean"): preferir "separación",
   "lote", "nueva arquitectura". Lo mismo con la jerga interna del equipo: en
   lugar de "paridad con el original", escribir "que su comportamiento coincida
-  con el del servicio original".
+  con el del servicio original". Esta regla no aplica a los términos que el
+  usuario ya usó en sus notas o borradores (ver más abajo).
 - Términos de infraestructura (runner, pipeline, Jenkins, AWS) se pueden usar
   tal cual, sin explicar la implementación. Herramientas o componentes internos
-  poco conocidos se aclaran la primera vez que aparecen, con qué son o qué
-  contienen: "el directorio de aplicación (app directory), que contiene las
-  configuraciones de los proyectos".
+  poco conocidos que el usuario no nombró se aclaran la primera vez que
+  aparecen, con qué son o qué contienen: "el repositorio de configuración, que
+  contiene las configuraciones de los proyectos".
+- Cuando el equipo nombra una funcionalidad por un término técnico corto (JWT,
+  API key, modo log), usar ese término y no una paráfrasis larga: "la
+  validación mediante JWT en el servicio", no "la validación del token del usuario del
+  portal"; "mediante API key", no "mediante una clave de servicio (API key)".
+  Lo mismo con todo término que el usuario escribe en inglés: va tal cual, sin
+  traducción ni glosa. Esta regla tiene prioridad sobre las dos anteriores.
 - Cuando hay varios componentes del mismo tipo (varios servicios, middlewares
   o APIs en paralelo), nombrar siempre cuál: "el servicio de pagos" o "los
   servicios de pagos y cuentas", nunca solo "el servicio" o "el middleware".
@@ -390,6 +429,9 @@ código. Patrón observado en todos los reportes anteriores:
 
 ### Agrupar por frente
 
+- Agrupar no es juntar todo: dentro de un frente, lo que avanza o se sigue por
+  separado (un pase a producción y un pedido de infraestructura, unas pruebas y
+  una fecha a definir) va en bullets distintos.
 - Un bullet por frente, no uno por tarea de Jira. Si varias tareas del mismo
   frente están en la misma etapa (por ejemplo, todas pasaron QA), van en un solo
   bullet que enumera los cambios.
@@ -412,7 +454,7 @@ blanco entre todos los bloques (incluida antes de cada `##`). Respetar tildes y
 Antes de mostrar el resultado final, revisá:
 
 - ¿Están las cuatro secciones, en el orden correcto, cada una con su frase
-  de apertura, "Los puntos clave incluyen:" y entre 2 y 5 bullets?
+  de apertura, "Los puntos clave incluyen:" y sus bullets?
 - ¿Todo bullet termina en punto?
 - ¿Ningún bloqueo persistente del reporte anterior desapareció sin
   explicación?
@@ -426,12 +468,17 @@ Antes de mostrar el resultado final, revisá:
 - ¿Cada frente conserva su hilo respecto al reporte anterior (misma
   progresión de etapas, sin retroceder ni repetir el estado de la semana
   pasada)?
-- ¿Cada sección tiene entre 2 y 5 bullets (Problemas puede tener uno)?
+- ¿Cada sección tiene entre 2 y 5 bullets (Problemas puede tener uno; Avances
+  y Próximos Pasos hasta 7)?
   Fusionar bullets afines si hay más.
 - ¿Algún frente tiene varios bullets seguidos abriendo con "Para <frente>," o
   repitiendo el mismo estado? Agruparlos.
 - ¿Alguna etapa suena más avanzada de lo real ("se completó la validación"
-  cuando solo terminó el código)?
+  cuando solo terminó el código)? ¿Algún "funcionó correctamente" o "no
+  impide" cuando una parte no se pudo probar?
+- ¿Cada etapa o fase mencionada dice qué cubre? ¿Se usa "etapa" para dos
+  frentes distintos?
+- ¿Algún bullet junta cosas que se siguen por separado?
 - ¿Quedó algún componente ambiguo cuando hay varios del mismo tipo, o un
   término interno sin aclarar la primera vez?
 - ¿Entró alguna tarea que solo cambió de estado y no estaba en el reporte

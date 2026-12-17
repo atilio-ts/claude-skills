@@ -1,9 +1,10 @@
 ---
 name: email
-version: 1.0.0
+version: 1.1.0
 description: |
   Redacta correos de trabajo en español con una forma única para todos los proyectos:
-  incidentes, estado y pedidos, respuestas, solicitudes de pase o aprobación, cierres.
+  incidentes, estado y pedidos, respuestas, solicitudes de pase o aprobación, cierres
+  y seguimientos de correos sin respuesta.
   Aplica las mismas reglas de tono, formato, largo y estructura siempre; lo único que
   cambia por proyecto (formato de asunto, quién ejecuta en producción, correos modelo)
   se lee de .vscode/docs/correos.md. Usar cada vez que el usuario pide escribir, responder
@@ -49,6 +50,9 @@ Elegir uno y leer su referencia:
 | Estado, plan y pedidos | Informar avance de uno o más frentes, plazos y lo que falta de otros | `reference/tipo-estado-y-pedidos.md` |
 | Solicitud de pase o aprobación | Pedir pase a QA o producción, o aprobación de un cambio | `reference/tipo-solicitud.md` |
 | Respuesta | Contestar una pregunta, adoptar una recomendación, proponer una reunión, cerrar un tema | `reference/tipo-respuesta.md` |
+| Seguimiento | Insistir en el mismo hilo con un correo que no tuvo respuesta | ninguna, ver abajo |
+
+Seguimiento: `Asunto: RE: <asunto anterior>`, el saludo del Paso 3 con los nombres ("Buenos días, <nombres>,"), "Les escribo para hacer seguimiento del correo anterior. Quedo atento a su respuesta." y firma. No repetir el pedido, no mencionar bloqueos, no hacer preguntas ni poner plazos, porque el correo anterior ya está en el hilo. Única excepción a la primera persona plural y al cierre fijo.
 
 ## Paso 3 — Reglas de forma (siempre)
 
@@ -82,7 +86,7 @@ Largo:
 
 ## Paso 4 — Revisión antes de entregar
 
-Releer el borrador contra esta lista y corregir sin preguntar:
+Releer el borrador contra esta lista y corregir sin preguntar. Un Seguimiento solo se revisa contra el primer ítem y contra su texto fijo del Paso 2:
 
 - [ ] Cero líneas en blanco y cero markdown.
 - [ ] La primera oración no es el efecto ni el riesgo.

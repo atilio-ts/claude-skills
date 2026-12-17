@@ -132,7 +132,15 @@ versiones) van al final como lista corta con su link.
 Qué quedó terminado y qué falta para producción. Si el pase a producción es
 incierto, indicar que se cierra la tarea y que se abrirá otra para su
 seguimiento. Cuando el pase ya se hizo, se dice qué cambia desde ahora y se
-cierra con "por lo que se da la tarea por terminada".
+cierra con "por lo que se da la tarea por terminada". Si las pruebas en QA
+destraban algo que bloqueaba la tarea (ruteo, pipeline, configuración), se
+dice que con eso queda confirmado que ya funciona.
+
+> Ayer se realizó el pase a los ambientes de DEV y QA de los endpoints de
+> orders y payments, y las pruebas funcionaron correctamente. Con esto
+> confirmamos que el ruteo y el pipeline nuevo ya funcionan en QA. Damos por
+> cerrada la tarea y abriremos otra
+> para el pase a producción y su seguimiento cuando sea oportuno.
 
 > El día de hoy se realizó el pase a producción de la versión 2.3.0, que
 > incluye esta corrección. A partir de ahora el servicio ya no vuelve a enviar

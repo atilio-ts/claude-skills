@@ -64,8 +64,13 @@ técnico.
 - Se nombran sistemas, servicios, productos, herramientas, funcionalidades,
   procesos y ambientes por su nombre (el servicio de pagos, el bus de
   archivos, el pipeline en Jenkins, DEV, QA, producción, la pantalla de
-  lotes). Un término técnico poco conocido se aclara entre paréntesis la
-  primera vez ("el directorio de aplicación (app directory)").
+  lotes). Un término técnico poco conocido que el usuario no usó se aclara
+  entre paréntesis la primera vez.
+- Lo que el usuario escribe en inglés queda en inglés, sin traducir ni
+  aclarar, aunque sea poco conocido: nombres de servicios, endpoints y
+  middlewares (orders, payments, el middleware accounts), "feature flag",
+  "modo debug", "endpoints". Ante la duda, se usa la palabra
+  exacta que usó el usuario o que ya aparece en sus comentarios.
 - Nunca se nombran tablas, columnas, índices, clases, métodos, campos ni
   nombres de variables. Nada entre backticks. Pregunta de control: si el
   término solo existe dentro del código, no va.
@@ -73,8 +78,8 @@ técnico.
   dejaba lotes sin terminar") y la solución por lo que logra ("evita que ese
   conflicto frene el procesamiento"), no por cómo está implementada.
 - Se puede mencionar que se agregaron pruebas automáticas, sin detallarlas.
-- Evitar jerga de desarrollo ("refactor", "deadlock", "endpoint", "query"):
-  preferir "reorganización", "bloqueo entre procesos", "servicio", "consulta".
+- Evitar jerga de desarrollo que el usuario no usó ("refactor", "deadlock",
+  "query"): preferir "reorganización", "bloqueo entre procesos", "consulta".
 - Se pueden incluir fechas ("el 10/11") y números de versión ("versión
   2.3.0") cuando aportan al seguimiento.
 - Personas: se nombran cuando el usuario las menciona y su papel es
