@@ -42,9 +42,8 @@ Subagents in [`agents/`](./agents/). Each has one job, a fixed model and hard li
 | [`incident-analyst`](./agents/incident-analyst.md) | sonnet | Investigates logs and code, writes an `/incident-report` analysis | Touches code, config or environments |
 | [`email-writer`](./agents/email-writer.md) | sonnet | Writes and polishes emails with `/email`, one file per email | Sends anything |
 | [`scribe`](./agents/scribe.md) | sonnet | Drafts stories, tracker comments and team messages | Publishes or posts |
-| [`system-expert`](./agents/system-expert.md) | sonnet | Answers about another system (legacy, sibling, consumer) from `.vscode/docs/systems/<name>.md` ([template](./templates/system-doc.md)) and its code | Edits anything |
-| [`docs-keeper`](./agents/docs-keeper.md) | sonnet | Audits `.vscode/CLAUDE.md` and `.vscode/docs/` against the code with `/claude-docs` | Edits outside `.vscode/` |
-| [`timekeeper`](./agents/timekeeper.md) | haiku | Prepares the timesheet proposal with `/timesheet` | Writes to Clockify |
+| [`system-expert`](./agents/system-expert.md) | sonnet | Answers about another system (legacy, sibling, consumer) from `.vscode/docs/systems/<name>.md` ([template](./templates/system-doc.md)) and its code, or from a code path given in the prompt | Edits anything |
+| [`docs-keeper`](./agents/docs-keeper.md) | sonnet | Audits `.vscode/CLAUDE.md` and `.vscode/docs/` against the code with `/claude-docs`; reports mismatches in the public docs | Edits outside `.vscode/` |
 | [`build-fixer`](./agents/build-fixer.md) | sonnet | Fixes build, compile, type and dependency errors (Gradle/Maven, tsc, Vite, webpack, Next, monorepos) with the smallest change, one error class at a time | Changes business logic, disables checks or tests |
 
 `reviewer` preloads `/review-checklists` from this repo plus `/review` and `/sec-audit`, and `implementer` preloads `/tdd`; those three live in a separate repo, installed with `install.sh --src` (below). `build-fixer` and `implementer` are the only agents that edit code.

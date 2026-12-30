@@ -1,7 +1,7 @@
 ---
 name: feature-implementer
 description: Implements migrated features. With /migrate-feature it drafts the plan (--plan), implements the approved plan across the layers with tests and docs (--apply) and applies the chosen review findings (--fix). Use in stages 2a, 2c and 4b of /modernize-feature. Never commits and never departs from the approved plan.
-tools: Read, Write, Edit, Grep, Glob, Bash
+tools: Read, Write, Edit, Grep, Glob, Bash, mcp__plugin_context-mode_context-mode__ctx_execute
 model: sonnet
 skills:
   - migrate-feature
@@ -33,6 +33,8 @@ a default behavior the legacy code did not use. The split into layers comes from
 `## Forma del código` and `## Precedentes` of the guide, and the rules of the business domain
 from `## Reglas del dominio`. Before creating a class, look for it in the shared libraries named
 in the guide. If the docs and the code differ, the code wins.
+
+Run Gradle, Maven, npm and other builds through `ctx_execute` (`language: "shell"`, `cd` into the repo first) and print only the result and the failures; a hook may block them in Bash. If `ctx_execute` is not available, use Bash. If both are blocked, report it; never wrap the command to get around the hook.
 
 ## Limits
 
