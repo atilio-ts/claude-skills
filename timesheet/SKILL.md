@@ -1,6 +1,6 @@
 ---
 name: timesheet
-version: 4.1.0
+version: 4.2.0
 description: |
   Proposes timesheet entries in the Clockify format for a day, a week, or a custom range.
   Asks the user what to base the proposal on: the Claude Code and omp conversations of the period,
@@ -8,7 +8,8 @@ description: |
   already loaded in Clockify, or a combination. Reads the user's personal rules (hours per weekday,
   working window, fixed meetings, project and tag mapping, exclusions) from memory. Breaks the work
   into timed entries of max 3 hours per day, with project and tag, completing each day's target and
-  skipping what is already loaded. Read-only: it never writes to Clockify. Supports English and
+  skipping what is already loaded. Writes to Clockify only after the user approves the days,
+  through a loader that validates and dry-runs first. Supports English and
   Spanish and matches the tone of existing Clockify entries (action noun + subject + detail).
 trigger: /timesheet
 allowed-tools:
@@ -21,7 +22,7 @@ allowed-tools:
 
 # Timesheet Report Generator
 
-You are proposing timesheet entries for the hours the user can log in their time tracking system. The skill never writes to Clockify: it hands the user a proposal per day to review and load. Follow every step in order.
+You are proposing timesheet entries for the hours the user can log in their time tracking system. The skill hands the user a proposal per day to review; it writes to Clockify only in Step 7, after the user approves. Follow every step in order.
 
 ## Usage
 
@@ -110,6 +111,8 @@ Group by commit date. Uncommitted changes count toward today. A day with session
 
 When a tracker MCP is connected, search the stories the user commented or updated in the period. Use them to name the work and to confirm what the sessions and commits show, never as a source of hours on their own. Commenting and updating stories is itself the recurring entry `Actualización y seguimiento de tareas`.
 
+Read the comments of the active stories before naming a session's work. A session title or a pasted error can mislead: a connectivity problem being tested can look like a production incident. Never write `producción`, `incidente` or an environment the stories and the user's messages do not confirm.
+
 ### Clockify
 
 ```bash
@@ -141,12 +144,17 @@ When the user says a day was off (a holiday, a day off) but work happened that d
 - Minimum **15 minutes (0.25h)**, in quarter-hour increments.
 - Derive hours from evidence: the active time of the session is the floor, then add the work that happened outside the conversation and is visible in the evidence (reading, running tests, meetings mentioned).
 - Never report the same work twice across days or sources, and never repeat what Clockify already has.
+- Emails and messages about the same topic go in one entry for the whole period, on the day the main one was sent, with the duration memory sets (default 30 minutes). Never one per day for the same thread.
+- A chore around a feature (test coverage, merges, a reviewer pass) is not an entry of its own: fold it into the feature work it belongs to.
 
 **Time slots:**
 - Every entry has a start and end time inside the working window from memory, outside the lunch gap, with no overlaps with each other or with entries already in Clockify.
 - Fixed meetings keep their slot from memory; the rest of the day is laid out around them in the order the evidence shows (session start times, commit times).
 - Work done outside the window (a late commit, an evening session) moves into the nearest free slot of the same day. List every moved entry in the summary note so the user can correct it.
 - A session entirely outside the window whose work is already covered by another entry that day (story follow-up, a review already logged) adds no hours.
+- Overtime: when the evidence shows hours well past the window (a meeting or session that ran into the night), the day goes over its target. Keep the work inside the window as usual and add the extra as entries after the window end (at least 2h when it ran several hours late), each ≤ 3h with its own subject. Say it in the summary note.
+
+**Recurring entries:** entries memory fixes for a weekday (a weekly report at the end of Friday) always go in that day, even when the timesheet is prepared before the task is done; the user does it before closing the week.
 
 **Fixed meetings:** add every meeting from memory on its weekdays, unless Clockify already has it that day or the user says it did not happen. Other meetings (planning, retrospective, a session with the team) only go in when the evidence or the user mentions them.
 
@@ -160,7 +168,7 @@ When the user says a day was off (a holiday, a day off) but work happened that d
 
 **Project and tag:** apply the mapping from memory. Without one:
 - Client work goes to the client project (billable), always with the workstream tag that fits: the ticket's tag when the branch or commit names a ticket, the meetings tag for every meeting, the production-support tag for support and incident work.
-- Internal company work (internal sync, internal presentations, company tooling, vacations) goes to the internal non-billable project, without tag.
+- Internal company work (internal sync, internal presentations, company tooling, onboarding guides and team knowledge base articles, vacations) goes to the internal non-billable project, without tag.
 - Entries never use a Clockify task.
 - If no tag clearly fits an entry, write `?` and flag it in the summary note.
 
@@ -222,6 +230,7 @@ When an entry covers both investigating and writing the result (an email reply, 
 - Use words that read as a mistake for planned work (`desvío`, `arreglo`): write `cambios`
 - Call the people who answered `cliente` unless memory says so: write `equipo`
 - Add time hints such as `próximo` or `futuro`: the entry describes the work done
+- Leave a review vague (`Revisión de implementación de X`): say what was reviewed or decided (`Revisión de avance de X y definición de pruebas con cola local`)
 
 **DO:**
 - Start with a capital letter and keep it to one line (about 18 words or fewer)
@@ -270,5 +279,23 @@ After the last block, add a short note stating:
 - Sessions skipped and why (personal environment, excluded work, already covered)
 - Days short of their target, with the missing hours and a direct question about what else was done
 - Entries with tag `?`
+- Day totals computed with a script (the loader's dry run), never added by hand
 
 End by asking which days the user approves as they are and what to change. Hours are an estimate from activity; the user adjusts before logging them. Do not mention AI or tools in the note.
+
+---
+
+## Step 7 — Load the approved days
+
+Only when the user approves days explicitly ("cargalo", "dale"). Each new approval covers only the days it names. A subagent never runs this step: it hands the proposal back to the main session.
+
+1. Write the approved entries to a file in the scratchpad, one tab-separated line each (tag names can contain `|`): `YYYY-MM-DD<TAB>HH:MM<TAB>HH:MM<TAB><project name><TAB><tag name or empty><TAB><description>`. Use the exact names from Clockify.
+2. Dry run, and compare the totals per day with the proposal shown:
+   ```bash
+   python3 ~/.claude/skills/timesheet/scripts/clockify_load.py <file>
+   ```
+   It checks the quarter-hour blocks, the 3h cap, overlaps, the trailing period, that every project and tag exists, and aborts if any of those days already has entries in Clockify. If a total differs from what the user approved, say so before loading.
+3. Load with `--apply`. Billable comes from the project. If it stops midway it lists what was loaded and what was not sent: read the day back, show the user what is missing and never reload the whole file.
+4. Read the days back with `clockify.py --from --to` and report the total per day.
+
+Fixing an entry already loaded (moving it, renaming it) is a `PUT` per entry with the same fields; do it only on the user's request and read the day back after.
