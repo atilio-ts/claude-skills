@@ -152,3 +152,10 @@ Después (párrafos, lenguaje llano):
 - ¿Tiene un largo parecido a los últimos comentarios del usuario?
 - ¿Todo lo que afirma lo contó el usuario o sale de las fuentes?
 - ¿Cada comentario indica en qué tarea va y si es nuevo o reemplaza otro?
+- ¿Abre como el usuario, sin frases de enlace con otro comentario ("Luego
+  del comentario anterior", "Como se mencionó", "Más allá de esto")?
+- ¿Las reuniones dicen con quién y para qué, sin duración ni horario?
+- ¿Lo que llegó de segunda mano ("X dijo que Y aprobó") está escrito como en
+  curso y no como hecho confirmado?
+- ¿Los nombres de personas y ambientes están escritos como los escribe el
+  usuario?

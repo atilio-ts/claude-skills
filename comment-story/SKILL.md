@@ -1,6 +1,6 @@
 ---
 name: comment-story
-version: 1.3.1
+version: 1.4.0
 description: |
   Redacta comentarios de seguimiento para historias, bugs y tareas de Jira a
   partir de lo que el usuario cuenta que hizo: pases de ambiente, resultados
@@ -52,7 +52,9 @@ Necesitás saber:
 - En qué estado quedó (en revisión, en QA, esperando producción, bloqueado).
 - Si hay algo pendiente o alguien de quien se espera una respuesta.
 - Si hay una MR para compartir.
-- Si el comentario cubre varios días: se entrega un texto por día.
+- Si el comentario cubre varios días: un solo texto que sintetiza el
+  período, con el día entre paréntesis solo para los hitos ("El jueves
+  (17/12) se…"). Un texto por día solo si el usuario lo pide.
 
 Si el MCP de Jira está disponible, usalo siempre (el `cloudId` se obtiene con
 `getAccessibleAtlassianResources`):
@@ -77,16 +79,18 @@ posterior.
 ### Modo revisión de tareas activas
 
 Cuando el usuario pide revisar todas sus tareas en curso o en revisión para
-ver si el avance está registrado:
+ver si el avance está registrado, leé y seguí `reference/modo-revision.md`
+antes de buscar nada. Ahí están las fuentes a recorrer, cómo verificarlas y
+los errores que hacen rehacer el borrador. En resumen:
 
 1. Listá sus tareas activas (`assignee = currentUser() AND statusCategory =
-   "In Progress"`) con `summary`, `status` y `comment`.
-2. Para cada una, tomá la fecha del último comentario y buscá lo que pasó
-   después: commits en el repo de la tarea, conversaciones del período y
-   novedades que el usuario cuente en el pedido.
+   "In Progress"`) y leé completos todos los comentarios de cada una.
+2. Para cada una, tomá la fecha del último comentario y reconstruí día por
+   día lo que pasó después: commits de todos los autores, MR, cambios sin
+   commitear, conversaciones del período y novedades que cuente el usuario.
 3. Si no sabés qué repo corresponde a una tarea, preguntalo antes de redactar.
-4. Proponé comentario solo donde hay avance sin registrar. Las tareas que ya
-   están al día se nombran en una línea, sin texto.
+4. Proponé un solo comentario por tarea, solo donde hay avance sin
+   registrar. Las tareas que ya están al día se nombran en una línea.
 5. Una novedad que el usuario cuenta para un grupo de tareas (por ejemplo,
    que otro equipo confirmó un pedido que las bloquea) va en cada tarea
    afectada, con el mismo texto.

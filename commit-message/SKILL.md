@@ -1,6 +1,6 @@
 ---
 name: commit-message
-version: 1.2.0
+version: 1.3.0
 description: |
   Generate a conventional commit message for staged or unstaged changes.
   Reads git log and diff to produce a message that matches the project's
@@ -95,12 +95,16 @@ Append `!` and add a `BREAKING CHANGE:` footer.
 - Use bullet points starting with `-`
 - Each bullet is a self-contained line ≤ 80 characters
 - No wrapped continuations — split long ideas into separate bullets
-- Omit body if the first line is self-explanatory
-- **2 to 5 bullets, aim for 3 or 4. Never more than 5.**
+- Omit body if the first line is self-explanatory: the default for small commits
+- **0 to 3 bullets, aim for 2. Never more than 3.**
+- Never repeat the subject in a bullet; list only what the subject does not say
+- Leave out tests, docs and README unless they are the point of the commit
+- Keep each bullet to about 8 words
 - One bullet per group of related changes, not one per file or per rule
-- Over 5: merge related bullets (all tests in one, README and version bump
-  in one), or split the commit if the changes have different purposes
-- Order: main change first, then tests, docs or README, version bump last
+- Over 3: merge related bullets, or split the commit if the changes have
+  different purposes
+- Order: main change first, then docs or README, version bump last
+- Propose the short version first; the user asks for more detail if needed
 
 ### Wording — plain and short
 
@@ -136,9 +140,27 @@ Good, same change summarized:
 feature(report): add writing rules
 
 - Use ISO dates in file names and report title
-- Add scope, stage wording and grouping rules
-- Replace example with a generic section
 - Bump version to 1.5.0
+```
+
+Too long, restates the subject and lists tests:
+
+```
+feature: log payment provider calls
+
+- Log payment provider calls, responses and failures with elapsed time
+- Mask the account number in logs
+- Add masking tests
+- Use the test keystore in the mock README
+```
+
+Good:
+
+```
+feature: log payment provider calls
+
+- Mask the account in logs
+- Use the test keystore in the mock README
 ```
 
 Too complex:

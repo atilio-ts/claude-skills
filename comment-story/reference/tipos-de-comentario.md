@@ -154,9 +154,23 @@ dice que con eso queda confirmado que ya funciona.
 
 ## Avance de varios días
 
-Un texto por día, cada uno con su apertura ("El día de ayer…", "El día de
-hoy…"). El día en curso retoma con "se continuó con…" lo que ya se había
-iniciado, y la revisión de código va en un segundo párrafo.
+Por defecto, un solo texto que sintetiza el período ("Durante la semana…"),
+con un párrafo por frente y el día entre paréntesis solo en los hitos ("El
+jueves (17/12) se…"). Si el usuario pide un texto por día, cada uno lleva su
+apertura ("El día de ayer…", "El día de hoy…"), el día en curso retoma con
+"se continuó con…" lo que ya se había iniciado, y la revisión de código va en
+un segundo párrafo.
+
+> Durante la semana se implementaron en la librería el envío y la recepción
+> de mensajes, y como no contamos con acceso a una cola real se armó una cola
+> local con un servicio simulado, donde las pruebas dieron el resultado
+> esperado.
+>
+> El jueves (17/12) se repasó con el equipo la code review de la librería, se
+> aplicaron sus correcciones y se actualizó la versión de la plataforma. La
+> prueba en homologación queda pendiente hasta contar con acceso a la cola.
+
+Ejemplo de un texto por día, solo si el usuario lo pide:
 
 > El día de hoy se continuó con la separación y delimitación de las capas de
 > aplicación e infraestructura, asegurando que cada una se limite a sus

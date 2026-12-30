@@ -1,6 +1,6 @@
 ---
 name: reporte-proyecto
-version: 1.8.0
+version: 1.10.0
 description: |
   Genera la actualización de estado semanal de un proyecto Jira (clave y
   nombre indicados por el usuario) para el cliente, a partir de las issues creadas o
@@ -193,6 +193,13 @@ Antes de redactar, agrupá cada tarea/comentario en uno de estos tres baldes:
 
 Esta clasificación alimenta directamente las secciones 2 a 4 del reporte.
 
+**Fuente del estado.** El estado de cada frente sale solo de los comentarios
+de la tarea y de lo que dice el usuario. Una nota de un plan de trabajo, una
+casilla sin marcar de una lista o un comentario viejo de una sesión no son un
+hecho ni un bloqueo: no se convierten en un problema del reporte. Si un frente
+no tiene comentario de la semana, se pregunta. Cada verbo de estado se coteja
+con el comentario de la tarea antes de escribirlo.
+
 **Mantener el hilo.** Para cada frente del reporte anterior, decidir su
 estado actual y reflejarlo con la progresión real, sin repetir la frase de la
 semana pasada. Progresión típica: en revisión → pase a QA y pruebas iniciadas
@@ -265,11 +272,15 @@ el título; no copiarlo.
 
 ### Resumen
 
-- Apertura: "Durante esta semana se [verbo en pasado]...", combinando en una
-  sola frase los temas de avances, problemas y próximos pasos.
+- Apertura: "Durante esta semana se [verbo en pasado]...", con los avances
+  de la semana. El Resumen es positivo: los bloqueos, las esperas y las
+  ventanas de congelamiento van en Problemas Encontrados, no acá. La frase de
+  apertura nombra qué avanzó, sin ambientes (DEV, QA); los ambientes van en
+  los bullets.
 - Bullets: alto nivel, una línea por item, sin detalle técnico profundo. Es
   la síntesis de las novedades más relevantes de la semana — no repite el
-  detalle que va en Avances Realizados.
+  detalle que va en Avances Realizados. Un bullet que no dice un avance
+  concreto (una definición interna, un "se definió que...") se saca.
 
 ### Avances Realizados
 
@@ -368,6 +379,29 @@ Los puntos clave incluyen:
   de otro proceso"), aunque un borrador lo suponga.
 - Medir el impacto con la palabra exacta: si algo demora, decir "demora" o
   "puede demorarse hasta 30 minutos", no "frena" ni "queda esperando".
+- Verbos de estado exactos. "Se terminó la implementación de X" solo si el
+  código está terminado, y siempre con lo que falta ("que queda pendiente de
+  pruebas en homologación"). Nunca "se completó X", "quedó listo" ni "se
+  resolvió X" para algo que no pasó QA y producción: se lee como terminado. Si
+  el trabajo sigue en revisión o correcciones, "se avanzó con X". Probado solo
+  en local: "se probó de forma local".
+- Un paso parcial nunca se escribe como etapa cumplida. "Pasó a homologación",
+  "quedó habilitada" o "ya está en" se leen como terminado: si falta algo para
+  que funcione o se pueda probar (la infraestructura del ambiente, el DNS),
+  escribir "se avanzó con el pase a homologación: se hizo A y B" o "se habilitó
+  por IP, falta la resolución por DNS", y en la misma oración o la siguiente
+  decir qué falta. Si una frase como "se aprobó el pase" no dice qué cambió
+  para el cliente, se saca.
+- No mencionar ventanas de congelamiento que todos conocen (freeze), ni
+  prometer en Próximos Pasos pruebas que siguen bloqueadas: el paso es dar
+  seguimiento a lo que las bloquea.
+- Sin fechas prometidas: "no pueden habilitarse antes del 6 de enero", no "se
+  habilitarán a partir del 6 de enero".
+- Atribuir bien quién hizo qué: una reunión con otro proveedor no es "con el
+  cliente", y un correo a alguien del equipo propio no es "a <cliente>". Ante
+  la duda, sin destinatario ("se envió el detalle de...").
+- Releer el borrador completo como lo leería el cliente antes de entregarlo:
+  qué da a entender cada oración, no solo qué dice.
 - Una idea por oración y un frente por bullet. Un componente con entidad propia
   (por ejemplo, una librería nueva frente a los servicios que la usarán) va
   siempre en su propio bullet, también en Próximos Pasos, aunque comparta
@@ -417,6 +451,18 @@ código. Patrón observado en todos los reportes anteriores:
   portal"; "mediante API key", no "mediante una clave de servicio (API key)".
   Lo mismo con todo término que el usuario escribe en inglés: va tal cual, sin
   traducción ni glosa. Esta regla tiene prioridad sobre las dos anteriores.
+- Los nombres de servicios, repositorios, librerías y middlewares van tal
+  cual los escribe el equipo, sin traducir ni cambiar: si el repositorio se
+  llama foo-security, es "el middleware foo-security", no "el middleware de
+  seguridad". Si hay varias plataformas, se agrega cuál ("de <plataforma>").
+- No dar nada por sabido: toda etapa, fase, rama o división interna se
+  explica la primera vez con palabras simples. Si explicarla obliga a contar
+  cómo se organiza el trabajo por dentro (partes de una revisión, orden de
+  ramas), se nombra solo lo que importa ("la revisión de código de su
+  estructura base").
+- Palabras que se entiendan: "simulando las respuestas del proveedor", no "con
+  un servicio que simula al proveedor"; "una rama específica para producción con
+  solo esos cambios", no "una versión aparte".
 - Cuando hay varios componentes del mismo tipo (varios servicios, middlewares
   o APIs en paralelo), nombrar siempre cuál: "el servicio de pagos" o "los
   servicios de pagos y cuentas", nunca solo "el servicio" o "el middleware".
@@ -458,6 +504,12 @@ Antes de mostrar el resultado final, revisá:
 - ¿Todo bullet termina en punto?
 - ¿Ningún bloqueo persistente del reporte anterior desapareció sin
   explicación?
+- ¿Cada verbo de estado ("se terminó", "se avanzó", "se probó") coincide con
+  el comentario de la tarea? ¿Hay algún problema que salga de una nota de plan
+  y no de un comentario o del usuario?
+- ¿El Resumen habla solo de avances, sin bloqueos ni ambientes en la frase de
+  apertura?
+- ¿Los nombres de servicios y middlewares están tal cual los usa el equipo?
 - ¿Se excluyó todo lo relacionado a estimación de horas o presupuestos?
 - ¿Hay nombres de personas, links o IDs de tareas colados en el texto? Si
   los hay, sacalos.
