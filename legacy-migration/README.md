@@ -180,24 +180,22 @@ fuera de git.
 Cada skill es una carpeta y cada agente un archivo `.md`. Se instalan por symlink, así un
 `git pull` del clon de este repo los actualiza.
 
-Global (disponibles en todos los proyectos):
+Los skills son globales. Los agentes se enlazan solo en los proyectos que migran, para no cargar
+sus descripciones en todas las sesiones:
 
 ```bash
 REPO=<ruta del clon de este repo>
-FLOW=$REPO/legacy-migration
 
-for s in modernize-feature legacy-analyze migrate-feature migrate-primitive migration-review; do
-  ln -sfn "$FLOW/$s" ~/.claude/skills/$s
-done
+"$REPO/install.sh"      # skills globales; no enlaza los agentes de esta carpeta
 
-for a in "$FLOW"/agents/*.md; do
-  ln -sfn "$a" ~/.claude/agents/$(basename "$a")
-done
+cd <proyecto>           # raíz del repo que migra
+"$REPO/install.sh" --src "$REPO/legacy-migration" --dest .vscode/.claude \
+  --only contract-syncer,delivery-checker,feature-implementer,legacy-analyst,parity-reviewer,phase-validator,primitive-porter,security-reviewer
 ```
 
-Por proyecto: lo mismo con `<proyecto>/.claude/skills` y `<proyecto>/.claude/agents` (o
-`.vscode/.claude/` si el proyecto lo usa) como destino; en ese caso `.claude/` va en
-`.git/info/exclude`, nunca en `.gitignore`.
+`/custom-init --migration` hace el segundo paso. `.claude/agents` tiene que apuntar a
+`.vscode/.claude/agents` (lo enlaza `/custom-init`); si el proyecto no usa `.vscode/.claude`, el
+destino es `.claude`. Las dos carpetas van en `.git/info/exclude`, nunca en `.gitignore`.
 
 Requisitos en la máquina: `git`, `rg` (ripgrep) y las herramientas de build del proyecto.
 `coderabbit` es opcional.
@@ -205,7 +203,7 @@ Requisitos en la máquina: `git`, `rg` (ripgrep) y las herramientas de build del
 ### Actualizar
 
 - `git pull` en el clon de este repo. Los symlinks toman el cambio al instante.
-- Solo hace falta volver a enlazar si se agregó un skill o un agente.
+- Solo hace falta volver a enlazar si se agregó un skill o un agente; los agentes, en cada proyecto.
 
 ---
 

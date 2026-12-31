@@ -124,7 +124,7 @@ The `allowed-tools` field controls which tools the skill can use. The most commo
 
 ## Installation
 
-`install.sh` symlinks every skill folder into `~/.claude/skills/` and every agent into `~/.claude/agents/`, so edits in the repo apply without reinstalling. It never overwrites a real file and only repoints an existing symlink with `--force`.
+`install.sh` symlinks every skill folder into `~/.claude/skills/` and every agent into `~/.claude/agents/`, so edits in the repo apply without reinstalling. It never overwrites a real file and only repoints an existing symlink with `--force`. The [`legacy-migration/`](./legacy-migration/README.md) agents are the exception: `/custom-init --migration` links them only in the projects that migrate.
 
 ```bash
 ./install.sh                         # everything in this repo

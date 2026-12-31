@@ -244,7 +244,14 @@ Copy only what is missing, from `$skills_repo` (Step 2b), and never overwrite:
   treats as unknown.
 - With `--migration`: `legacy-migration/templates/migration-guide.md` →
   `.vscode/docs/migration-guide.md`, and tell the user to fill `## Fuentes` before running
-  `/modernize-feature`.
+  `/modernize-feature`. The migration agents are not installed globally, so link them from
+  the repo root (also in a repo that already has the guide but not the agents):
+
+  ```bash
+  skills_repo="$(dirname "$(readlink ~/.claude/skills/custom-init)")"
+  "$skills_repo/install.sh" --src "$skills_repo/legacy-migration" --dest .vscode/.claude \
+    --only contract-syncer,delivery-checker,feature-implementer,legacy-analyst,parity-reviewer,phase-validator,primitive-porter,security-reviewer
+  ```
 
 List the copied files in the summary as "to complete".
 

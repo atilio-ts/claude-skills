@@ -49,6 +49,9 @@ without a SHA in `estado.md`.
 
 ## Rules
 
+- **Agents first.** Before any stage, check that `phase-validator.md` exists in `.claude/agents/`
+  or `~/.claude/agents/`. If it does not, stop: tell the user to run `/custom-init --migration`
+  in the project and restart the session. Never run a stage without its agent.
 - **Approvals belong to the main session.** Sub agents cannot ask: each one leaves its result in
   a file and finishes. Gates G1 to G5 are asked here, one at a time, and never taken as approved
   because of an earlier answer.

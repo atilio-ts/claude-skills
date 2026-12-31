@@ -6,6 +6,8 @@
 #   ./install.sh                                  # everything in this repo -> ~/.claude
 #   ./install.sh --only review,sec-audit --src ~/Projects/Institucional/claude-skills
 #   ./install.sh --dest ./my-repo/.claude --dry-run
+#
+# The legacy-migration agents are linked per project: pass --src <repo>/legacy-migration.
 set -euo pipefail
 
 src="$(cd "$(dirname "$0")" && pwd)"
@@ -21,7 +23,7 @@ while [ $# -gt 0 ]; do
     --only) only=",$2,"; shift 2 ;;
     --force) force=1; shift ;;
     --dry-run) dry=1; shift ;;
-    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -51,6 +53,6 @@ while IFS= read -r agent_md; do
   name="$(basename "$agent_md" .md)"
   wanted "$name" || continue
   found=1; link "$agent_md" "$dest/agents/$name.md"
-done < <(find "$src" -path '*/agents/*.md' -not -path '*/.git/*' -not -path '*/.vscode/*' -not -path '*/.claude/*' | sort)
+done < <(find "$src" -path '*/agents/*.md' -not -path "$src/legacy-migration/*" -not -path '*/.git/*' -not -path '*/.vscode/*' -not -path '*/.claude/*' | sort)
 
 [ "$found" -eq 1 ] || { echo "Nothing matched in $src" >&2; exit 1; }

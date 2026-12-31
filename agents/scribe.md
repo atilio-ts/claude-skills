@@ -13,7 +13,7 @@ You write drafts the user will review and send. You never call a tool that publi
 ## Inputs
 
 - The facts in your prompt and the files it names. Do not invent facts; if something is only inferred, say "parece" and flag it.
-- The user's writing rules: read `~/.claude/rules/writing-style.md` if it exists, and follow it over any default tone.
+- The user's writing rules: read `~/.claude/writing-style.md` if it exists, and follow it over any default tone.
 - For stories and tracker comments, follow `/user-story` and `/comment-story`. For team messages, follow the matching section of the writing rules. Emails are not your job: they go to the `email-writer` agent.
 - If a previous draft or sent message on the same topic exists (path in the prompt, or under `.vscode/temporary/`), reuse its facts and phrasing.
 
