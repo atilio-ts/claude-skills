@@ -49,7 +49,7 @@ claude plugin install <plugin> --scope user
 
 ## Project MCPs
 
-Only when the project needs an MCP the global ones (filestash, code-review-graph) don't
+Only when the project needs an MCP the global one (code-review-graph) doesn't
 cover — a project database, an internal service. Never guess server names or connection
 strings: ask the user which service and how it's reached.
 

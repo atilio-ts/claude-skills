@@ -11,10 +11,10 @@ exclude list — everything removed from `.gitignore` here is already hidden fro
 ## Detect
 
 ```bash
-OWNED='^/?(\.filestash|\.file-stash|\.code-review-graph|\.cachebro|graphify-out|\.mcp\.json|\.graphifyignore|\.code-review-graphignore)/?$'
+OWNED='^/?(\.code-review-graph|\.cachebro|graphify-out|\.mcp\.json|\.graphifyignore|\.code-review-graphignore)/?$'
 echo "-- .gitignore lines:";   rg -n "$OWNED" .gitignore 2>/dev/null
 echo "-- tracked files:";      git ls-files .code-review-graphignore .graphifyignore .mcp.json .claude .omp
-echo "-- root leftovers:";     ls -d .code-review-graph .filestash .cachebro graphify-out .graphifyignore 2>/dev/null
+echo "-- root leftovers:";     ls -d .code-review-graph .cachebro graphify-out .graphifyignore 2>/dev/null
 echo "-- root .mcp.json:";     [ -f .mcp.json ] && [ ! -L .mcp.json ] && cat .mcp.json
 echo "-- old docs layout:";    ls .vscode/*-CLAUDE.md 2>/dev/null
 ```
@@ -33,8 +33,8 @@ Never commit; leave the changes for the user to review.
 | Tool lines in `.gitignore` | Remove exactly those lines (below). If the file ends up empty, say so and let the user decide whether to delete it. Never touch other lines, `.vscode` included. |
 | Tracked `.code-review-graphignore`, `.graphifyignore`, `.mcp.json`, `.claude`, `.omp` | `git rm --cached <path>` — untracks it and keeps the local file, which Step 7 now hides. Never plain `rm` or `git rm` without `--cached`. |
 | `.code-review-graph/` at the root | Stale database from before `--data-dir`; the graph now lives in `.vscode/code-review-graph/`. Offer to delete it after Step 4 rebuilt the new one. |
-| `.filestash/`, `.cachebro/`, `graphify-out/`, `.graphifyignore` | Data from tools no longer used (or from file-stash before `FILESTASH_DIR`). Offer to delete. |
-| Real `.mcp.json` at the root | Show its servers. Entries for filestash or code-review-graph (now global) or houtini-lm (dropped) are obsolete. If nothing else remains, offer to delete the file. Otherwise offer to move it: `mv .mcp.json .vscode/.mcp.json && ln -s .vscode/.mcp.json .mcp.json`, with the obsolete entries removed. |
+| `.cachebro/`, `graphify-out/`, `.graphifyignore` | Data from tools no longer used. Offer to delete. |
+| Real `.mcp.json` at the root | Show its servers. Entries for code-review-graph (now global) or houtini-lm (dropped) are obsolete. If nothing else remains, offer to delete the file. Otherwise offer to move it: `mv .mcp.json .vscode/.mcp.json && ln -s .vscode/.mcp.json .mcp.json`, with the obsolete entries removed. |
 | `.vscode/<module>-CLAUDE.md` files | Nothing here — Step 6 runs `/claude-docs` in audit mode, which migrates them into `.vscode/docs/`. |
 
 Remove the `.gitignore` lines with:

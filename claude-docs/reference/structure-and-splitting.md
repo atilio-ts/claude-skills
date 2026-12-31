@@ -185,7 +185,7 @@ files and `.vscode/<module>/` folders. Detect them with:
 ```bash
 ls .vscode/*-CLAUDE.md 2>/dev/null
 find .vscode -mindepth 2 -name '*.md' -not -path '.vscode/docs/*' -not -path '.vscode/.claude/*' \
-  -not -path '.vscode/code-review-graph/*' -not -path '.vscode/file-stash/*' -not -path '.vscode/temporary/*'
+  -not -path '.vscode/code-review-graph/*' -not -path '.vscode/temporary/*'
 ```
 
 When found, propose a move table (old path → new path under `docs/`) and apply it only

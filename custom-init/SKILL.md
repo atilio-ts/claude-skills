@@ -1,9 +1,9 @@
 ---
 name: custom-init
-version: 3.1.1
+version: 3.2.0
 description: |
-  Bootstraps a new project with the full productivity setup: verifies filestash
-  and code-review-graph are configured as global MCPs and online, registers markdown
+  Bootstraps a new project with the full productivity setup: verifies
+  code-review-graph is configured as a global MCP and online, registers markdown
   as a parsed language so .vscode/ docs get indexed, builds the knowledge graph for the repo,
   recommends stack-specific plugins, MCPs and skills (prints commands, installs nothing),
   hands off to /claude-docs to generate .vscode/CLAUDE.md and .vscode/docs/, hides every
@@ -24,7 +24,7 @@ allowed-tools:
 
 # /custom-init
 
-Bootstrap a new project with filestash + code-review-graph so every session starts fast
+Bootstrap a new project with code-review-graph so every session starts fast
 and cheap, then hand off to `/claude-docs` for the actual documentation content.
 
 This file is a thin orchestrator for tooling setup. Detailed procedures live in
@@ -43,8 +43,8 @@ generation itself is not this skill's job — see Step 6.
 
 ## What this skill does
 
-1. **Verify global MCPs** — checks that filestash and code-review-graph are
-   registered globally; prints fix commands for any that are missing.
+1. **Verify the global MCP** — checks that code-review-graph is registered globally;
+   prints fix commands if it is missing.
 2. **Write `.vscode/code-review-graph/languages.toml`** — registers markdown so
    the `.vscode/` docs become graph nodes.
 3. **Build knowledge graph** — runs `code-review-graph build --data-dir
@@ -125,8 +125,7 @@ Determine build commands based on what is present:
 
 ## Step 2 — Verify global MCP setup
 
-Read `reference/mcp-verification.md` and apply it in full (checks 2a–2b: filestash and
-code-review-graph).
+Read `reference/mcp-verification.md` and apply it in full.
 
 ---
 
@@ -213,8 +212,8 @@ After build completes, run `code-review-graph status` and print the node/edge co
 
 Read `reference/tooling-catalog.md` and apply it to the stack detected in Step 1. Print
 the recommendations with their commands; don't install, enable, or write any config.
-filestash and code-review-graph are global (see `reference/mcp-verification.md`) and
-never go in a project `.mcp.json`.
+code-review-graph is global (see `reference/mcp-verification.md`) and never goes in
+a project `.mcp.json`.
 
 ---
 
@@ -267,11 +266,11 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     EXCLUDE=$(git rev-parse --git-path info/exclude)
     mkdir -p "$(dirname "$EXCLUDE")"
     if [ -n "$(git ls-files .vscode)" ]; then
-        VSCODE=".vscode/CLAUDE.md .vscode/docs/ .vscode/.claude/ .vscode/.mcp.json .vscode/code-review-graph/ .vscode/file-stash/ .vscode/temporary/"
+        VSCODE=".vscode/CLAUDE.md .vscode/docs/ .vscode/.claude/ .vscode/.mcp.json .vscode/code-review-graph/ .vscode/temporary/"
     else
         VSCODE=".vscode/"
     fi
-    for p in $VSCODE .claude/ .omp/ .mcp.json .file-stash/ .filestash/ .code-review-graph/ .code-review-graphignore .cachebro/ graphify-out/ .graphifyignore; do
+    for p in $VSCODE .claude/ .omp/ .mcp.json .code-review-graph/ .code-review-graphignore .cachebro/ graphify-out/ .graphifyignore; do
         rg -qxF "$p" "$EXCLUDE" 2>/dev/null || echo "$p" >> "$EXCLUDE"
     done
 fi
@@ -279,10 +278,6 @@ fi
 
 If a tooling path is already tracked, exclusion has no effect on it — Step 7a handles
 that.
-
-> If `~/.claude.json` doesn't have `FILESTASH_DIR` set yet, file-stash writes to
-> `.file-stash` at the repo root — the exclude above still hides it, but the global MCP
-> fix is outside this skill's scope, see DEV_SETUP.md's file-stash section.
 
 ---
 
@@ -333,7 +328,7 @@ the user decide. Never create a root `CLAUDE.md` or `AGENTS.md`.
 ## Step 8 — Check nothing leaks, then print summary
 
 ```bash
-git status --porcelain --ignored=no | rg '(^|/)(\.claude|\.omp|\.mcp\.json|\.file-?stash|\.code-review-graph|\.cachebro|graphify-out|\.graphifyignore|\.vscode/(CLAUDE\.md|docs|\.claude))' \
+git status --porcelain --ignored=no | rg '(^|/)(\.claude|\.omp|\.mcp\.json|\.code-review-graph|\.cachebro|graphify-out|\.graphifyignore|\.vscode/(CLAUDE\.md|docs|\.claude))' \
     && echo "LEAK" || echo "clean"
 ```
 
@@ -343,7 +338,6 @@ finishing.
 Print a concise summary:
 
 ```
-✓ filestash MCP — [configured globally / MISSING — see instructions above]
 ✓ code-review-graph global MCP — [configured globally / MISSING — see instructions above]
 ✓ .vscode/code-review-graph/languages.toml written — [markdown registered / already existed]
 ✓ code-review-graph built — .vscode/code-review-graph/ ([N nodes, M edges] from status output)
