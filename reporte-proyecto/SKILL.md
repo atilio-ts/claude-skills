@@ -1,6 +1,6 @@
 ---
 name: reporte-proyecto
-version: 1.10.0
+version: 1.10.1
 description: |
   Genera la actualización de estado semanal de un proyecto Jira (clave y
   nombre indicados por el usuario) para el cliente, a partir de las issues creadas o
@@ -275,8 +275,8 @@ el título; no copiarlo.
 - Apertura: "Durante esta semana se [verbo en pasado]...", con los avances
   de la semana. El Resumen es positivo: los bloqueos, las esperas y las
   ventanas de congelamiento van en Problemas Encontrados, no acá. La frase de
-  apertura nombra qué avanzó, sin ambientes (DEV, QA); los ambientes van en
-  los bullets.
+  apertura nombra qué avanzó y en qué ambiente ("se iniciaron las pruebas en
+  homologación de...").
 - Bullets: alto nivel, una línea por item, sin detalle técnico profundo. Es
   la síntesis de las novedades más relevantes de la semana — no repite el
   detalle que va en Avances Realizados. Un bullet que no dice un avance
@@ -507,8 +507,10 @@ Antes de mostrar el resultado final, revisá:
 - ¿Cada verbo de estado ("se terminó", "se avanzó", "se probó") coincide con
   el comentario de la tarea? ¿Hay algún problema que salga de una nota de plan
   y no de un comentario o del usuario?
-- ¿El Resumen habla solo de avances, sin bloqueos ni ambientes en la frase de
-  apertura?
+- ¿El Resumen habla solo de avances, sin bloqueos?
+- ¿Cada hecho relevante (pase, prueba, error detectado) dice en qué ambiente
+  ocurrió (local, DEV, homologación, producción), en todas las secciones y
+  también en la frase de apertura del Resumen?
 - ¿Los nombres de servicios y middlewares están tal cual los usa el equipo?
 - ¿Se excluyó todo lo relacionado a estimación de horas o presupuestos?
 - ¿Hay nombres de personas, links o IDs de tareas colados en el texto? Si
